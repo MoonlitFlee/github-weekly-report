@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+~$*
+*.tmp
+assets_v2/
+.workbuddy/
+.DS_Store
+Thumbs.db

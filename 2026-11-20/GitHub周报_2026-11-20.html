@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GitHub 开源周报 · 2026 第 47 周 · 给 Agent 装刹车</title>
+<style>
+  :root{
+    --paper:#F2EEE6;
+    --card:#FBF9F5;
+    --ink:#16191D;
+    --ink-2:#3C454D;
+    --muted:#6B757E;
+    --rule:#DCD4C6;
+    --rule-soft:#E8E2D7;
+    --accent:#B8411E;
+    --accent-soft:#F0E2DA;
+    --navy:#1C3A4E;
+    --teal:#225C58;
+    --serif:"Songti SC","Noto Serif SC",Georgia,"Times New Roman",serif;
+    --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    --mono:"SF Mono",Consolas,"Courier New",monospace;
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font-family:var(--sans);font-size:16px;line-height:1.85;letter-spacing:.01em;
+  }
+  .shell{max-width:940px;margin:0 auto;padding:0 28px 80px;}
+
+  .masthead{
+    display:flex;align-items:baseline;justify-content:space-between;
+    padding:34px 0 14px;border-bottom:2px solid var(--ink);flex-wrap:wrap;gap:8px;
+  }
+  .masthead .brand{font-family:var(--serif);font-size:15px;letter-spacing:.34em;font-weight:600;}
+  .masthead .meta{font-family:var(--mono);font-size:11.5px;color:var(--muted);letter-spacing:.14em;}
+
+  .cover{padding:44px 0 0;}
+  .kicker{
+    font-family:var(--mono);font-size:11.5px;letter-spacing:.3em;color:var(--accent);
+    text-transform:uppercase;margin-bottom:22px;
+  }
+  h1.title{
+    font-family:var(--serif);font-size:50px;line-height:1.22;margin:0 0 8px;
+    font-weight:600;letter-spacing:-.01em;
+  }
+  h1.title em{font-style:normal;color:var(--accent);}
+  .subtitle{
+    font-family:var(--serif);font-size:19px;color:var(--ink-2);margin:0 0 30px;
+    font-weight:400;line-height:1.65;
+  }
+  .cover-figure{margin:0 0 10px;}
+  .cover-figure img{width:100%;display:block;border:1px solid var(--rule);}
+  .cover-caption{font-family:var(--mono);font-size:11px;color:var(--muted);padding-top:9px;letter-spacing:.08em;line-height:1.7;}
+
+  .lead{
+    margin:40px 0 0;padding:30px 34px;background:var(--card);
+    border:1px solid var(--rule);border-left:3px solid var(--accent);
+  }
+  .lead h2{
+    font-family:var(--mono);font-size:11.5px;letter-spacing:.26em;color:var(--accent);
+    margin:0 0 14px;font-weight:600;text-transform:uppercase;
+  }
+  .lead p{margin:0 0 14px;font-size:17px;line-height:1.85;}
+  .lead p:last-child{margin-bottom:0;}
+
+  .chapter{margin-top:64px;}
+  .chapter-head{display:flex;align-items:flex-start;gap:18px;padding-bottom:14px;border-bottom:1px solid var(--ink);}
+  .chapter-no{font-family:var(--serif);font-size:13px;letter-spacing:.2em;color:var(--accent);padding-top:8px;white-space:nowrap;}
+  .chapter-title{font-family:var(--serif);font-size:27px;margin:0;font-weight:600;line-height:1.4;}
+  .chapter-desc{margin:14px 0 0;color:var(--ink-2);font-size:15.5px;}
+
+  article{margin-top:46px;}
+  .item-no{
+    font-family:var(--mono);font-size:11.5px;letter-spacing:.2em;color:var(--accent);
+    margin-bottom:10px;display:block;
+  }
+  h3.item-title{
+    font-family:var(--serif);font-size:23px;line-height:1.5;margin:0 0 6px;font-weight:600;
+  }
+  .item-tag{
+    font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.1em;
+    padding-bottom:16px;border-bottom:1px solid var(--rule-soft);margin-bottom:20px;
+  }
+  article p{margin:0 0 16px;}
+  article p.lede{font-size:17px;color:var(--ink);}
+
+  .why{
+    margin:24px 0 0;padding:20px 24px;background:var(--accent-soft);
+    border-left:3px solid var(--accent);
+  }
+  .why .lbl{
+    font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;color:var(--accent);
+    display:block;margin-bottom:8px;
+  }
+  .why p{margin:0;font-size:15.5px;line-height:1.8;color:#5A3020;}
+
+  figure{margin:34px 0 0;}
+  figure img{width:100%;display:block;border:1px solid var(--rule);}
+  figcaption{font-family:var(--mono);font-size:11px;color:var(--muted);padding-top:9px;letter-spacing:.08em;line-height:1.7;}
+
+  table{width:100%;border-collapse:collapse;margin:6px 0 20px;font-size:14.5px;}
+  th{text-align:left;font-weight:600;padding:9px 12px 9px 0;border-bottom:1.5px solid var(--ink);font-size:13px;letter-spacing:.04em;}
+  td{padding:9px 12px 9px 0;border-bottom:1px solid var(--rule-soft);vertical-align:top;color:var(--ink-2);}
+  td:first-child{font-family:var(--mono);font-size:12.5px;color:var(--navy);white-space:nowrap;}
+
+  code{
+    font-family:var(--mono);font-size:13.5px;background:#EAE3D7;
+    padding:1px 5px;border-radius:2px;color:var(--ink);
+  }
+  pre{
+    font-family:var(--mono);font-size:12.5px;line-height:1.75;background:var(--card);
+    border:1px solid var(--rule);border-left:3px solid var(--navy);
+    padding:16px 18px;overflow-x:auto;margin:0 0 20px;color:var(--ink-2);
+  }
+  pre code{background:none;padding:0;font-size:12.5px;}
+
+  blockquote{
+    margin:22px 0;padding:16px 22px;border-left:2px solid var(--rule);
+    color:var(--ink-2);font-size:15.5px;
+  }
+
+  .brief{
+    margin-top:22px;padding:24px 26px;background:var(--card);border:1px solid var(--rule);
+  }
+  .brief h4{
+    font-family:var(--mono);font-size:10.5px;letter-spacing:.22em;color:var(--muted);
+    margin:0 0 14px;font-weight:600;
+  }
+  .brief ul{margin:0;padding-left:18px;}
+  .brief li{margin-bottom:10px;font-size:15px;color:var(--ink-2);line-height:1.7;}
+  .brief li:last-child{margin-bottom:0;}
+  .brief li b{color:var(--ink);font-weight:600;}
+
+  .closing{margin-top:70px;padding-top:26px;border-top:2px solid var(--ink);}
+  .closing h2{font-family:var(--serif);font-size:24px;margin:0 0 16px;font-weight:600;}
+  .closing p{font-size:16.5px;color:var(--ink-2);}
+  .closing p strong{color:var(--ink);}
+  .closing ol{padding-left:22px;color:var(--ink-2);font-size:16px;}
+  .closing ol li{margin-bottom:10px;}
+
+  .colophon{
+    margin-top:56px;padding-top:18px;border-top:1px solid var(--rule);
+    font-family:var(--mono);font-size:11px;color:var(--muted);line-height:1.9;letter-spacing:.04em;
+  }
+  @media (max-width:680px){
+    h1.title{font-size:34px;}
+    .chapter-title{font-size:22px;}
+    h3.item-title{font-size:19px;}
+    body{font-size:15px;}
+    .shell{padding:0 18px 60px;}
+    table{font-size:13px;}
+    td:first-child{white-space:normal;}
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <div class="masthead">
+    <div class="brand">GITHUB 开源周报</div>
+    <div class="meta">VOL.05　/　2026.11.14 — 11.20　/　第 47 周</div>
+  </div>
+
+  <div class="cover">
+    <div class="kicker">Weekly Digest　·　10 条值得关注的开源动态</div>
+    <h1 class="title">给 Agent <em>装刹车</em></h1>
+    <p class="subtitle">这一周没有更强的模型。扎堆出现的是另一类工作：给审查加管道、给交付加关卡、给技能加评分、给密钥检查加时机。</p>
+    <div class="cover-figure">
+      <img src="assets/cover.png" alt="封面：给 Agent 装刹车">
+      <div class="cover-caption">本期封面　｜　四个被重新定义的数：审查 token、技能评分门槛、攻击方条目数、平台事故数</div>
+    </div>
+  </div>
+
+  <div class="lead">
+    <h2>编者按</h2>
+    <p>上一期的主题是"先算账，再动手"——成本、噪声、权限，开源界在集体做减法。这一周往前走了一步：不是继续减，而是<strong>把不确定性关进可验证的流程</strong>。</p>
+    <p>四条线几乎同时落地。阿里把确定性工程放回代码审查管道，用 1/9 的 token 换更高的精确率；腾讯把"交付"本身写成了 SOP，在 agent 之间插进脚本和人工签字；NVIDIA 与 GitHub 在同一天各自推出"给技能打分"的工具，一个离线、一个在线；GitHub 还把密钥扫描从"提交之后"挪到了"写代码的那一刻"。</p>
+    <p>反面也有一条。10 月的可用性报告列出 8 起事故，七条整改里五条是"加退避、加随机、加告警"。这说明约束不只对 agent 需要，对自己同样需要。十条动态，一条暗线：<strong>能力早已溢出，缺的是让能力可以被信任的那一层。</strong></p>
+  </div>
+
+  <!-- ================= 第一章 ================= -->
+  <div class="chapter">
+    <div class="chapter-head">
+      <div class="chapter-no">一</div>
+      <h2 class="chapter-title">管道：把确定的事交给代码</h2>
+    </div>
+    <p class="chapter-desc">三件工具，同一个动作——在模型前面插一段确定性的东西。审查前先筛文件，交付前先过脚本，批准前先看文档。</p>
+
+    <article>
+      <span class="item-no">01 / CODE REVIEW</span>
+      <h3 class="item-title">阿里开源内部审查器：确定性四步 + LLM 判断，token 只用 1/9</h3>
+      <div class="item-tag">alibaba/open-code-review　·　Go　·　54.4k stars　·　AACR-Bench 公开</div>
+
+      <p class="lede">这是阿里巴巴集团内部 AI 代码审查助手的开源版本。按官方说法，它过去两年服务了数万名开发者、找出数百万个缺陷。CLI 命令是 <code>ocr</code>，也可作为 Claude Code、Codex、Cursor、Kimi Code、OpenCode 的技能或 CI 步骤使用。</p>
+
+      <p>架构把工作切成两半，界线很清楚。</p>
+
+      <table>
+        <tr><th>确定性环节</th><th>作用</th></tr>
+        <tr><td>文件选择</td><td>判定哪些改动需要审、哪些应过滤，避免漏审重要变更</td></tr>
+        <tr><td>文件打包</td><td>把关联文件合成一个审查单元（如中英文资源文件），每个包独立上下文，天然可并发</td></tr>
+        <tr><td>规则匹配</td><td>基于模板引擎，按文件特征套规则，减少灌给模型的信息噪声</td></tr>
+        <tr><td>定位与反思</td><td>独立模块校准评论落在哪一行、措辞是否准确</td></tr>
+      </table>
+
+      <p>另一半是 LLM，<strong>只做判断</strong>。情景化提示词按审查任务深度调优，而不是通用对话模板；工具集是从大规模生产数据里的调用轨迹反推出来的——留高频、砍冗余、去掉会拉长调用链的新工具。项目 README 里有一句关键的自我定位：</p>
+
+      <blockquote>纯语言驱动的架构，对审查过程缺少硬约束。</blockquote>
+
+      <p>它要解决的问题也很具体：改动大了 agent 会"抄近路"，只审一部分文件；报出来的问题经常和实际代码位置对不上；提示词微调一下质量就剧烈波动。</p>
+
+      <p><strong>基准是公开的。</strong>AACR-Bench 已发布在 Hugging Face（<code>Alibaba-Aone/aacr-bench</code>）：50 个热门开源仓库、200 个真实 PR、10 种编程语言、1,505 条经 80 多位资深工程师交叉校验的真值缺陷。对同一个底层模型与 Claude Code 相比，精确率与 F1 明显更高，token 消耗约为 <strong>1/9</strong>，审查更快——<strong>召回率更低，这是刻意的取舍</strong>，项目原话是"以精确率优先于噪声"。</p>
+
+      <figure>
+        <img src="assets/fig_pipeline.png" alt="open-code-review 的确定性四步与 LLM 判断">
+        <figcaption>图 1　确定性四步负责"不许出错"，LLM 只负责判断。代价是召回率下降，收益是 token 降到 1/9。</figcaption>
+      </figure>
+
+      <div class="why">
+        <span class="lbl">WHY IT MATTERS</span>
+        <p>这是第一次把"代码审查里哪一步该由谁决定"答清楚：硬约束交给代码，判断交给模型。它也给出了一条真实的降本路径——不是换更小的模型，而是减少喂进去的东西。对一个每天跑几千次审查的团队，1/9 的 token 是能算出来的钱。两个坑：需要 Git ≥ 2.41；native 模式要配自己的 provider 配置，不吃 Claude Code 的订阅额度，delegation 模式省掉配置但也不跑完整管线。</p>
+      </div>
+    </article>
+
+    <article>
+      <span class="item-no">02 / ORCHESTRATION</span>
+      <h3 class="item-title">腾讯开源 LoopForge：把交付写成 SOP，在 agent 之间插人</h3>
+      <div class="item-tag">Tencent/LoopForge　·　Go　·　MIT　·　v0.4.0　·　10 种编码 CLI</div>
+
+      <p class="lede">一个自托管的编码 agent 交付工作台。两种用法：跟 Main Bot 聊天（探索、快速修），或跑一套 SOP（固定阶段、需要签核）。</p>
+
+      <p>聊天路径是这样：描述需求 → 开一个含仓库的 Docker 沙箱 → 按项目角色派子 agent → 出 PR。当某种做法被验证有效，就把它存成 SOP，以后同类需求走同一条路。官方 FAQ 的表述最贴切：<strong>它不替代这些 CLI，它编排它们。</strong></p>
+
+      <p>SOP 只有四类节点，职责边界很清楚：</p>
+
+      <table>
+        <tr><th>节点</th><th>职责</th></tr>
+        <tr><td>Agent</td><td>提示词、执行器、模型、规则、技能与工具，负责想与写</td></tr>
+        <tr><td>Script</td><td>构建、测试、lint、出报告。原文写得很直白：不需要 AI 的地方不用 AI</td></tr>
+        <tr><td>Human gate</td><td>暂停，直到有人看过产物并签字，或把工作退回某一步</td></tr>
+        <tr><td>Sub-SOP</td><td>把另一套 SOP 当子流程跑，复用已经验证过的路径</td></tr>
+      </table>
+
+      <p>典型流程是：需求 → 澄清 → 设计 → 实现 → 评审（agent）→ 测试（脚本）→ 验收（人工）→ 交付。验收可以把工作退回实现环节，失败也有回退边。每个节点声明自己的产物与依赖，引擎在依赖满足后启动下一步。</p>
+
+      <p><strong>被编排的编码 CLI 有十种</strong>：CodeBuddy、Codex、Claude Code、OpenCode、Cursor CLI、Antigravity、Kimi Code、Pi、DeepSeek Harness、ZCode。内置四套 SOP：后端交付、前端交付、产品提案、缺陷修复。</p>
+
+      <p>还有一个设计细节值得单说：所有路径都追踪同一套"需求"，每次变更都能回溯到最初那条需求，并计入交付与成本报告。这是把 agent 的产出纳入管理口径，而不是留在聊天记录里。</p>
+
+      <figure>
+        <img src="assets/fig_sop.png" alt="LoopForge 的 SOP 节点与人工关卡">
+        <figcaption>图 2　四类节点构成的交付链。测试环节是脚本而非 agent，验收环节是人——两处都是刻意留白的"非 AI 区"。</figcaption>
+      </figure>
+
+      <div class="why">
+        <span class="lbl">WHY IT MATTERS</span>
+        <p>平台方自己把编排层开源，等于承认了 CLI 不是终局、交付流程才是。对国内团队尤其现实——多厂商 CLI 并存是常态，"谁在哪个沙箱里做、按什么顺序、由谁签字"是管理问题，不是技术选型问题。边界它也自己说清楚了：能访问 Docker socket 就等于能控制宿主机守护进程，因此只适用于可信团队；默认监听 <code>0.0.0.0:8090</code> 且无 TLS；聊天工作台目前只有中文界面。</p>
+      </div>
+    </article>
+
+    <article>
+      <span class="item-no">03 / HUMAN IN THE LOOP</span>
+      <h3 class="item-title">plannotator：把"批准"从 y/n 变成可批注的文档</h3>
+      <div class="item-tag">backnotprop/plannotator　·　TypeScript　·　13.6k stars　·　MIT / Apache-2.0　·　v0.29.1</div>
+
+      <p class="lede">一个本地、浏览器里的审查面。它的定位是多方 agent 协作里"缺失的那层"——让 agent 离开消息、问题、文件，你做出决定，再一键反馈回去。</p>
+
+      <p>两条主流程都靠 hook 打通。计划审查：agent 调 <code>ExitPlanMode</code> → 触发 <code>PermissionRequest</code> hook → 本地服务从入参读出计划 → 浏览器打开审查界面 → 你批注并批准或拒绝 → 拒绝则把结构化反馈送回 agent → agent 改完，界面显示计划 diff，告诉你改了什么。</p>
+
+      <p>代码审查：跑 <code>/plannotator-review</code> → 抓 <code>git diff</code>（或按 URL 拉 PR）→ diff 视图里逐行标注、暂存或取消暂存 → 反馈回到会话。支持的版本控制有 Git、GitButler、Jujutsu、Perforce、GitHub、GitLab。大 diff 可以让 agent 拆成章节、按重要性排。</p>
+
+      <p><strong>支持面很宽。</strong>10 个编码宿主（Claude Code、Codex、Copilot CLI、Gemini CLI、OpenCode、Kiro、Droid、Amp、DeepSeek Harness、Pi），加 4 个个人助理。Inbox 用来接 agent 抛出的消息和问题，不阻塞会话。分享是把计划发成链接，队友批注后你导入反馈；小分享内嵌在链接里，大的先加密上传、7 天后过期。项目从 2025 年底起步，已有 11,497 次提交，11 月 19 日仍在发版。</p>
+
+      <div class="why">
+        <span class="lbl">WHY IT MATTERS</span>
+        <p>这是"人在环里"成本最低的一次改造——不动模型，只动界面。终端里的 <code>[y/N]</code> 只能表达同意与否，表达不了"这一条改成那样"。当 agent 一次能产出 800 行 diff，审查界面的质量直接决定了人还愿不愿意看。一个必须知道的默认值：远程 / SSH 模式会切到固定端口 <code>19432</code> 并监听 <code>0.0.0.0</code>，而且没有登录——原文直说"任何能访问这个端口的人都能用它，哪怕你走的是 SSH 隧道"。</p>
+      </div>
+    </article>
+  </div>
+
+  <!-- ================= 第二章 ================= -->
+  <div class="chapter">
+    <div class="chapter-head">
+      <div class="chapter-no">二</div>
+      <h2 class="chapter-title">度量：没有回归测试的定制化是赌博</h2>
+    </div>
+    <p class="chapter-desc">同一天，两条评分体系落地。一个在本地跑，管静态质量；一个在平台上跑，管动态回归。缺一个都不够。</p>
+
+    <article>
+      <span class="item-no">04 / EVALUATION</span>
+      <h3 class="item-title">NVIDIA SkillEvaluator：三层评分，把技能当依赖来管</h3>
+      <div class="item-tag">NVIDIA/SkillEvaluator　·　Apache-2.0　·　Tier 1/2/3　·　质量门 --min-score 85</div>
+
+      <p class="lede">上一期提到 meta/astryx 自带 vibe-tests 与 eval 对照；这周 NVIDIA 把"评技能"做成了一个独立框架，分层逻辑是"越往下越贵"。</p>
+
+      <table>
+        <tr><th>层级</th><th>检查内容</th><th>成本</th></tr>
+        <tr><td>Tier 1</td><td>schema 校验、脚本 lint、token 预算（SKILL.md 推荐上限 5,000 token）、描述长度（最短 20、最长 200 字符）、保留名检查</td><td>秒级，可挂 pre-commit，完全离线</td></tr>
+        <tr><td>Tier 2</td><td>有界 YAML 解析、别名展开预算、整数配置上界（拒绝大于 10 亿的整数设置）</td><td>挡解析层攻击</td></tr>
+        <tr><td>Tier 3</td><td>生成评测数据集、记录证据（command / tool input / prompt / response，凭据脱敏）、给 agent 打分并出维度分数图</td><td>分钟级，需模型额度</td></tr>
+      </table>
+
+      <p>除了三层评分，它还有几项少见的检查：<strong>语义重叠检测</strong>（两个技能描述高度重复，等于装了两遍）、<strong>harness 兼容性检查</strong>（看 <code>agents/openai.yaml</code>、<code>agent_plugin.yaml</code>、<code>.claude-plugin/plugin.json</code> 是否存在）、以及可复用的 CI 模板。质量门支持 <code>--min-score 85</code>，低于阈值直接判失败，pre-commit 就拦住了。</p>
+
+      <p><strong>最值得记的一笔，是它自己踩的坑。</strong>早期版本里，一份几十字节的 SKILL.md 通过嵌套 YAML 别名就能让默认的 Tier 1 运行动作因内存耗尽被杀掉——exit 137，连报告都出不来。修复方式是引入 <code>load_bounded_yaml</code>，限制"通过别名可达的总文本预算"。<strong>评估器自己先被评估对象攻击了一次</strong>，这个细节比任何宣传语都有说服力。</p>
+
+      <div class="why">
+        <span class="lbl">WHY IT MATTERS</span>
+        <p>两代工具的分工已经清楚：SkillSpector 回答"这个技能有没有漏洞、是不是恶意"（26.1% 有漏洞、5.2% 疑似恶意），SkillEvaluator 回答"这个技能值不值得装、装了两份没有"。开源生态最缺的正是后者——没有评分体系，选择依据就只剩 star 数。</p>
+      </div>
+    </article>
+
+    <article>
+      <span class="item-no">05 / PLATFORM</span>
+      <h3 class="item-title">GitHub Copilot Evals：把"改完再跑一遍"变成产品动作</h3>
+      <div class="item-tag">github.blog changelog　·　2026-11-17 公开预览　·　引擎 Vally</div>
+
+      <p class="lede">11 月 17 日，Copilot Evals 进入公开预览。它的定义很干净：eval 是对 AI 行为的可重复测试——给 agent 一个真实任务，描述什么算好结果，然后同时检查结果，以及 agent 是怎么走到那里的。</p>
+
+      <p>四个动作，用自然语言或 <code>/eval</code> 命令完成：</p>
+
+      <table>
+        <tr><th>动作</th><th>说明</th></tr>
+        <tr><td>建</td><td>为项目里的技能、自定义 agent 或 MCP 工具写一条 eval</td></tr>
+        <tr><td>跑</td><td>每次运行开始前需要你批准，跑完看哪些检查通过、哪些失败</td></tr>
+        <tr><td>查</td><td>失败时给出预期证据与实际证据的对照</td></tr>
+        <tr><td>比</td><td>定制化改动前后各跑一次，判断是变好还是回归</td></tr>
+      </table>
+
+      <p>引擎是本地评估工具 Vally；Individual / Business / Enterprise 三档订阅都能用；入口有 VS Code 扩展（<code>GitHub.copilot-evals</code>）、Copilot CLI 插件，以及在 Copilot app 里加 <code>github/evals</code> marketplace。</p>
+
+      <figure>
+        <img src="assets/fig_eval.png" alt="SkillEvaluator 三层评分与 Copilot Evals 的在线回归">
+        <figcaption>图 3　左：离线评分，三层递进，越往下越贵。右：在线 eval，四个动作构成一个回归循环。</figcaption>
+      </figure>
+
+      <div class="why">
+        <span class="lbl">WHY IT MATTERS</span>
+        <p>定制化越多，回归越隐蔽：改了 skill 的一句话，可能让 agent 在某个任务上从"会做"变成"不会做"，而你只会看到这一次的输出"看起来还行"。GitHub 把"改完再跑一遍"做成产品动作，意味着接下来 skill 的验收标准会向单元测试看齐。它和 SkillEvaluator 的差别也要分清：<strong>离线评分回答"这份技能写得对不对"，在线 eval 回答"换了模型、改了提示词之后行为有没有退化"。</strong>一个管静态质量，一个管动态回归，缺一不可。</p>
+      </div>
+    </article>
+  </div>
+
+  <!-- ================= 第三章 ================= -->
+  <div class="chapter">
+    <div class="chapter-head">
+      <div class="chapter-no">三</div>
+      <h2 class="chapter-title">攻防：同一套方法，两端同时封装</h2>
+    </div>
+    <p class="chapter-desc">把专家经验压成可执行、可复核的条目——这件事攻击方和防守方在同一周都做了。区别只在清单放在哪。</p>
+
+    <article>
+      <span class="item-no">06 / OFFENSIVE</span>
+      <h3 class="item-title">Claude-BugHunter：681 份披露报告，变成 83 个技能</h3>
+      <div class="item-tag">elementalsouls/Claude-BugHunter　·　Python　·　12.4k stars　·　代码 MIT / 内容 CC BY 4.0</div>
+
+      <p class="lede">一套面向漏洞挖掘与外网红队的技能包：<strong>83 个技能、15 个斜杠命令、681 份已披露报告提炼的模式、24 类核心漏洞</strong>，其中 433 条模式可单独引用、单独审计。作者 Sachin Sharma。</p>
+
+      <p>结构是四层：</p>
+
+      <table>
+        <tr><th>层</th><th>内容</th></tr>
+        <tr><td>Think</td><td>方法论与红队纪律，五阶段非线性流程</td></tr>
+        <tr><td>Hunt webapps</td><td>58 个 hunt-* 技能：XSS、SQLi、SSRF、IDOR、LFI、SSTI、XXE、CSRF、CORS、开放重定向等，每种带检测模式、payload、绕过表和利用链模板</td></tr>
+        <tr><td>Hit perimeter</td><td>企业平台攻击链：M365/Entra、Okta、vCenter、SSL-VPN 设备、SharePoint、云 IAM，附 2024–2026 的 CVE 链</td></tr>
+        <tr><td>Ship it</td><td>triage-validation、报告撰写、证据卫生；提交前必须过 7-Question Gate，并按 VRT 做严重性分级</td></tr>
+      </table>
+
+      <p>技能来源是 43 个原创 + 8 个从上游 vendored。支持 Claude Code、OpenCode、Codex CLI、Hermes Agent、AntiGravity，可选接 Burp MCP。</p>
+
+      <figure>
+        <img src="assets/fig_attack.png" alt="攻防两端的封装：技能包与按需密钥扫描">
+        <figcaption>图 4　同一形态的两侧：左侧把披露报告变成条目，右侧把检测器塞进 agent 的交付路径。</figcaption>
+      </figure>
+
+      <div class="why">
+        <span class="lbl">WHY IT MATTERS</span>
+        <p>第一层是方法：攻击方和防守方这周在做同一件事——把专家经验压成可执行、可复核的条目，然后交给机器重复执行。区别只在一点，攻击方的清单公开在 GitHub 上，防守方的清单锁在平台的检测器里。第二层是新摩擦：README 直接写明，平台的运行时防护默认会阻断"漏洞利用或攻击性安全工具开发"，即使是已授权、在范围内的工作；在 Opus 5 上高风险网络请求会回退到 Opus 4.8 而不是直接拒绝。作者建议去申请免费的 Cyber Verification Program——<strong>安全从业者的第一道工序，正在从"拿授权"变成"先让模型相信你有授权"。</strong></p>
+      </div>
+    </article>
+
+    <article>
+      <span class="item-no">07 / SECURITY</span>
+      <h3 class="item-title">密钥扫描按需化：检查发生在 agent 交活之前</h3>
+      <div class="item-tag">github.blog changelog　·　2026-11-17　·　500+ 密钥类型　·　默认关闭</div>
+
+      <p class="lede">11 月 17 日，GitHub 让 Copilot 的安全审查专家直接调用 GitHub 密钥扫描。能力参数是这样：供应商模式基于与 <strong>150+ 行业伙伴</strong>共建的目录，可检测 <strong>500 多种密钥类型</strong>；此外还有一个微调模型，读周边代码来判断那些没有固定格式的凭据，比如连接字符串里的密码。</p>
+
+      <p>三个入口：</p>
+
+      <table>
+        <tr><th>入口</th><th>用法</th></tr>
+        <tr><td>CLI / app</td><td>让编码 agent 调 security-review 专家，或自己跑 /security-review</td></tr>
+        <tr><td>SDK</td><td>自己的 agent 在返回改动前请求一次安全审查，不必自建检测器</td></tr>
+        <tr><td>PR 审查</td><td>在新增行上标出密钥，补上开发阶段漏掉的那些</td></tr>
+      </table>
+
+      <p>三个容易漏掉的前提：<strong>默认关闭</strong>，要按工具逐个开启；<strong>只检查改动，不搜索仓库历史</strong>；按 Secret Protection AI Credit 计费，虽不需要额外订阅。</p>
+
+      <div class="why">
+        <span class="lbl">WHY IT MATTERS</span>
+        <p>push protection 是"在门口装锁"，按需扫描是"随手锁门"。当写代码的是 agent，检查必须发生在它交活之前，而不是人提交之后——因为 agent 不会累，也不会在凌晨三点犹豫要不要先查一下。一组对照更清楚：<code>npm install</code> 时代的安全靠事后扫描，<code>/security-review</code> 时代的安全靠事前询问。这一格之差，决定了泄露是"发现了"还是"没发生"。</p>
+      </div>
+    </article>
+  </div>
+
+  <!-- ================= 第四章 ================= -->
+  <div class="chapter">
+    <div class="chapter-head">
+      <div class="chapter-no">四</div>
+      <h2 class="chapter-title">对象与标准：agent 要动的到底是什么</h2>
+    </div>
+    <p class="chapter-desc">一边把 Office 文档变成 agent 能改的对象，一边把设计流程变成能跨宿主流动的技能。前者解决"能改什么"，后者卡在"怎么装进来"。</p>
+
+    <article>
+      <span class="item-no">08 / OFFICE SDK</span>
+      <h3 class="item-title">Univer：文档成为可操作对象，草稿要过人这一关</h3>
+      <div class="item-tag">dream-num/univer　·　TypeScript　·　30.4k stars　·　+6,840 / 周</div>
+
+      <p class="lede">把自己重新定位成 Office SDK——不再是"开源版在线表格"，而是"在你的产品里搭一个 Office"。拆成三层，agent 站在最上面。</p>
+
+      <table>
+        <tr><th>层</th><th>能力</th><th>授权</th></tr>
+        <tr><td>AI SDK</td><td>把 Office 能力接到已有 agent 与工作流：结构化内容检查、API Reference 帮 agent 找 Facade 符号与签名、区分读写模式并捕获 mutations</td><td>商业扩展另行授权</td></tr>
+        <tr><td>Server SDK</td><td>实时协作、编辑历史、Office 文件导入导出</td><td>单独分发</td></tr>
+        <tr><td>Web SDK</td><td>内容模型、编辑、渲染、公式计算、Facade API；可嵌入，也可 headless 跑</td><td>Apache-2.0</td></tr>
+      </table>
+
+      <p>AI SDK 里最值得看的是审阅闭环：agent 在<strong>隔离的 Worktree 草稿</strong>里多轮编辑并校验，然后交人 review、merge 或打回。校验不只是跑一遍——它能复用 Web SDK 渲染出截图，配合笔画（Slide）布局 lint 检查越界与文字重叠；可选 Worker 池与 daemon 复用已加载的内容实例，减少重复初始化。</p>
+
+      <p>格式覆盖 OOXML 三件套：XLSX、DOCX、PPTX。命令体系分三种动作——Command 编排业务、Mutation 是可序列化的内容变更、Operation 改瞬态状态；协作走 OT（operational transformation）。</p>
+
+      <div class="why">
+        <span class="lbl">WHY IT MATTERS</span>
+        <p>agent 要真干活，就得能改真实文件，而不是生成一份 markdown 让人自己粘贴。更值得注意的是它抄了 git 的作业：<strong>草稿在工作树里，人审核后才合并。</strong>第一、二、三条讲的"约束"，在文档领域又重演了一遍——同一种模式正在跨品类复制。授权要看清：开源部分 Apache-2.0 覆盖 Web SDK 的核心架构与引擎、Sheets / Docs 编辑能力；Server SDK 与商业 Web 插件另行授权；免费评估带水印与功能限制；Slides 与 Boards 目前是单独分发的商业产品。</p>
+      </div>
+    </article>
+
+    <article>
+      <span class="item-no">09 / STANDARD</span>
+      <h3 class="item-title">stitch-skills：标准统一了文件格式，还没统一分发</h3>
+      <div class="item-tag">google-labs-code/stitch-skills　·　TypeScript　·　10.7k stars　·　+1,567 / 周</div>
+
+      <p class="lede">围绕 Google Stitch 的一套 agent 技能库：17 个技能分 3 个插件包，每个都按 <code>agentskills.io</code> 的开放标准写。</p>
+
+      <table>
+        <tr><th>插件包</th><th>技能</th></tr>
+        <tr><td>stitch-design</td><td>6 个：代码转设计、生成设计、设计系统、抽 DESIGN.md、抽静态 HTML、上传素材</td></tr>
+        <tr><td>stitch-build</td><td>5 个：React 组件、React Native、Vite 面板、Remotion 走查视频、shadcn/ui</td></tr>
+        <tr><td>stitch-utilities</td><td>6 个：design-md、增强提示词、SITE.md、多页站点循环、品味约束</td></tr>
+      </table>
+
+      <p>目录结构是固定的：<code>SKILL.md</code> 是"任务控制中心"，<code>scripts/</code> 是可执行的强制校验，<code>resources/</code> 是知识库（检查清单与风格指南），<code>examples/</code> 是语法正确的黄金样本。</p>
+
+      <p><strong>但安装方式六个宿主六套。</strong>Codex 走 marketplace 加 <code>--sparse</code> 稀疏检出；Claude Code 与 Cursor 用 <code>npx plugins add</code>，作用域一个是 project 一个是 workspace；Gemini CLI 与 Antigravity 基本免配置；<strong>OpenCode 要手工把技能目录复制到 <code>.opencode/skills/</code>，还得把 <code>stitch::xxx</code> 这种名字改成小写 kebab-case 并与目录名一致</strong>，否则根本不加载。</p>
+
+      <figure>
+        <img src="assets/fig_office.png" alt="Univer 的 SDK 分层与 stitch-skills 的标准之争">
+        <figcaption>图 5　左：三层 SDK，agent 站在 AI SDK 上，草稿在 Worktree 里等人审。右：17 个技能，六个宿主六种装法。</figcaption>
+      </figure>
+
+      <div class="why">
+        <span class="lbl">WHY IT MATTERS</span>
+        <p>标准只统一了"文件长什么样"，没统一"怎么装到我这儿"。这恰恰是分发层的空白——上一代是插件市场之争，这一代争的是"技能怎么跨宿主流动"。谁能把安装、版本、依赖这三件事解决掉，谁就拿到下一层。另外要留意一句免责：<strong>这不是 Google 官方支持的产品</strong>，也不进 Google 开源软件漏洞奖励计划。Google Labs 出品，但不算承诺。</p>
+      </div>
+    </article>
+  </div>
+
+  <!-- ================= 第五章 ================= -->
+  <div class="chapter">
+    <div class="chapter-head">
+      <div class="chapter-no">五</div>
+      <h2 class="chapter-title">地基：本期唯一不含 AI 的一条，也是最该读的一条</h2>
+    </div>
+    <p class="chapter-desc">所有"装刹车"的设计，最后都跑在这一层上。它自己的刹车失灵时，上面九条都只是纸面上的约束。</p>
+
+    <article>
+      <span class="item-no">10 / RELIABILITY</span>
+      <h3 class="item-title">十月可用性报告：8 起事故，一个反复出现的模式</h3>
+      <div class="item-tag">github.blog 公司新闻　·　2026 年 10 月　·　8 起降级事故</div>
+
+      <p class="lede">GitHub 的 10 月可用性报告列了 <strong>8 起降级事故</strong>，其中 7 起有独立复盘。数字先摆出来：<strong>34,128</strong> 名登录用户在 10 月 29 日的网络中断中受影响；10 月 30 日连接池耗尽时最严重一刻 <strong>43%</strong> 的合并尝试失败；生产服务已有 <strong>140/151</strong> 迁到 Azure Central US，MySQL 主库 32/50；Central US 的 9 个集群容量翻倍；East US 3 比计划落后约一周，12 月第一周开始首轮验证性流量爬坡。</p>
+
+      <p>七次事故的根因各不相同，但指向同一个模式：<strong>一次局部故障，因为"不快速失败"，变成了全局故障。</strong></p>
+
+      <table>
+        <tr><th>日期</th><th>事件与根因</th><th>时长</th></tr>
+        <tr><td>10-05</td><td>Actions 作业排队：部分网络故障下服务等待超时而非快速失败，调用堆积导致内存耗尽重启；转移后目标区容量不足</td><td>3h38m</td></tr>
+        <tr><td>10-06</td><td>企业迁移拖垮共享库：导入器不降载，超大批量查询吃光连接池；1.3% 请求失败、6.4K 组织受影响</td><td>6m + 3h30m</td></tr>
+        <tr><td>10-07</td><td>两次写入中断：维护中换上的路由机携带过期记录当选 leader，错误设置通过了现有校验并立即生效</td><td>19m</td></tr>
+        <tr><td>10-19</td><td>缓存重连风暴：与某区缓存服务器断连后所有服务器同时重连，重试流量打满跨区共享链路</td><td>1h7m</td></tr>
+        <tr><td>10-21</td><td>事件流平台内存过载：请求失败即新建连接，连接数与内存同步上升；审计日志积压 6h46m</td><td>4h30m</td></tr>
+        <tr><td>10-28</td><td>上游凭证失效：模型供应商凭证过期，约 1/10 请求被拒；只依赖单一模型的功能受损更重</td><td>1h16m</td></tr>
+        <tr><td>10-30</td><td>连接池耗尽：写入后紧跟数秒的额外查询，占着连接空等，把接近满载的池推过极限</td><td>31m</td></tr>
+      </table>
+
+      <p>整改方向也高度一致：重连加随机延迟、限制新建连接速度、把慢查询前置到写入之前、给连接持有时间设上限、上游认证失败改为可重试、给 webhook 投递加第二目的地。<strong>七条里五条是"加退避、加随机、加告警"——把级联从设计上掐断，而不是靠人盯。</strong></p>
+
+      <p>报告自己给这一个月定了调：<strong>availability, then capacity, then features.</strong></p>
+
+      <figure>
+        <img src="assets/fig_avail.png" alt="十月七次事故的时间线、根因与时长">
+        <figcaption>图 6　八起事故里的七次复盘。时长均为官方给出的降级窗口。</figcaption>
+      </figure>
+
+      <div class="why">
+        <span class="lbl">WHY IT MATTERS</span>
+        <p>这是本期唯一一条和 agent 无关的动态，但它决定了其他九条能不能成立。所有"给 agent 装刹车"的设计——管道、评分门、人工关卡——最后都跑在这层地基上。10 月 28 日那次故障最说明问题：凭证一失效，只依赖单一模型的功能受损最重，因为没有备选。<strong>约束层如果自己只有一个供应商，那它就不是约束层。</strong></p>
+      </div>
+    </article>
+  </div>
+
+  <!-- ================= 短讯 ================= -->
+  <div class="brief">
+    <h4>BRIEF　/　本周短讯</h4>
+    <ul>
+      <li><b>模型周。</b>11-17，OpenAI 的 <b>GPT-6.2 Astra</b>（agentic coding 与终端任务）与 <b>GPT-6.2 Sol</b>（复杂 agentic coding 与深度代码审查）进 Copilot，面向 Pro+ / Max / Business / Enterprise，按提供商列表价、用量计费，渐进推送。官方口径：Sol 在代码审查中找到的真实问题约为 GPT-6.1 Sol 的两倍。同周还有 Gemini 4 Neon（11-18）、MAI-Code-2 与 Flash（11-17）、Gemini 4 Hydrogen（11-13）。</li>
+      <li><b>Copilot 可以操作浏览器</b>（11-17）；另有 Event Streams 预览、批量启动仓库 AI 扫描、安全风险评估在 GitHub Team 上自动运行（11-18）。</li>
+      <li><b>VS Code 将于 2027 年 2 月停用本地 harness</b>（11-16）。这条比看起来重要：本地跑与云端跑的分野正在被重新划线。</li>
+      <li><b>chrome-devtools-mcp 1.13.0</b>（11-11）——58.3k stars，Lighthouse 升级到 13.6.0。Chrome 团队把 DevTools 直接递给编码 agent：性能 trace、网络 mock、console、logpoints 都有对应工具。</li>
+      <li><b>mjmirza/app-store-compliance</b>——1,782 stars 但单日 +542：117 条被拒模式、95 个跟踪中的合规截止日（EU AI Act、DSA、COPPA、年龄法规），把"上架合规"也做成了技能。</li>
+      <li>前几期提过的 shadcn/improve、astryx、modern-web-guidance 本周仍在周榜前列，不再重复展开。</li>
+    </ul>
+  </div>
+
+  <!-- ================= 结语 ================= -->
+  <div class="closing">
+    <h2>三条判断</h2>
+    <p><strong>一、"约束层"正在变成独立品类。</strong>open-code-review 的确定性管道、LoopForge 的 SOP 与人工关卡、plannotator 的批注界面、SkillEvaluator 的评分门——一周之内从四个方向冒出来，不是巧合。竞争焦点正从"谁的模型更强"转向"谁的流程更能被审计"。</p>
+    <p><strong>二、评估会像 CI 一样变成默认项。</strong>Copilot Evals 进 GA 那天，没有 eval 的 skill 会被当成没有测试的代码。这不是会不会的问题，是多快的问题。</p>
+    <p><strong>三、分发仍是空白。</strong>stitch-skills 六个宿主六种装法，说明标准只到文件格式这一层。安装、版本、依赖这三件事没人管，技能生态就还是手工作坊。</p>
+
+    <h2 style="font-size:20px;margin-top:34px;">下期观察</h2>
+    <ol>
+      <li>open-code-review 的"精确率优先、召回让步"会不会被反着做一遍——召回优先的审查器同样有市场。</li>
+      <li>LoopForge 这类编排层会不会被平台收编成托管服务，"自托管"是否只是过渡形态。</li>
+      <li>Copilot Evals 会不会开放自定义数据集与阈值，第三方能不能提交 eval。</li>
+      <li>univer 的"Worktree 草稿 + 人审合并"会不会成为文档类 agent 的通用交互。</li>
+      <li>10 月 28 日那次单模型故障，是否会促成 Copilot 侧的多模型降级策略公开化。</li>
+    </ol>
+  </div>
+
+  <div class="colophon">
+    数据源　github.blog（Changelog、工程博客、2026 年 10 月可用性报告）· git-trending-rank.github.io 第 47 周周榜与 11-16 至 11-19 日榜 · 各项目仓库 README<br>
+    口径说明　星数为抓取时点值；"周增"与"日增"不可相加；仓库描述与数字均引自官方 README，未做估算<br>
+    制作　2026-11-20　·　VOL.05
+  </div>
+
+</div>
+</body>
+</html>

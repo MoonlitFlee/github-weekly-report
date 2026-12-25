@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GitHub 开源周报 · 2026 第 45 周 · 为 Agent 重铺地基</title>
+<style>
+  :root{
+    --paper:#F2EEE6;
+    --card:#FBF9F5;
+    --ink:#16191D;
+    --ink-2:#3C454D;
+    --muted:#6B757E;
+    --rule:#DCD4C6;
+    --rule-soft:#E8E2D7;
+    --accent:#B8411E;
+    --accent-soft:#F0E2DA;
+    --navy:#1C3A4E;
+    --serif:"Songti SC","Noto Serif SC",Georgia,"Times New Roman",serif;
+    --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    --mono:"SF Mono",Consolas,"Courier New",monospace;
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font-family:var(--sans);font-size:16px;line-height:1.85;letter-spacing:.01em;
+  }
+  .shell{max-width:940px;margin:0 auto;padding:0 28px 80px;}
+
+  .masthead{
+    display:flex;align-items:baseline;justify-content:space-between;
+    padding:34px 0 14px;border-bottom:2px solid var(--ink);flex-wrap:wrap;gap:8px;
+  }
+  .masthead .brand{font-family:var(--serif);font-size:15px;letter-spacing:.34em;font-weight:600;}
+  .masthead .meta{font-family:var(--mono);font-size:11.5px;color:var(--muted);letter-spacing:.14em;}
+
+  .cover{padding:44px 0 0;}
+  .kicker{
+    font-family:var(--mono);font-size:11.5px;letter-spacing:.3em;color:var(--accent);
+    text-transform:uppercase;margin-bottom:22px;
+  }
+  h1.title{
+    font-family:var(--serif);font-size:50px;line-height:1.22;margin:0 0 8px;
+    font-weight:600;letter-spacing:-.01em;
+  }
+  h1.title em{font-style:normal;color:var(--accent);}
+  .subtitle{
+    font-family:var(--serif);font-size:19px;color:var(--ink-2);margin:0 0 30px;
+    font-weight:400;line-height:1.65;
+  }
+  .cover-figure{margin:0 0 10px;}
+  .cover-figure img{width:100%;display:block;border:1px solid var(--rule);}
+  .cover-caption{font-family:var(--mono);font-size:11px;color:var(--muted);padding-top:9px;letter-spacing:.08em;line-height:1.7;}
+
+  .lead{
+    margin:40px 0 0;padding:30px 34px;background:var(--card);
+    border:1px solid var(--rule);border-left:3px solid var(--accent);
+  }
+  .lead h2{
+    font-family:var(--mono);font-size:11.5px;letter-spacing:.26em;color:var(--accent);
+    margin:0 0 14px;font-weight:600;text-transform:uppercase;
+  }
+  .lead p{margin:0 0 14px;font-size:17px;line-height:1.85;}
+  .lead p:last-child{margin-bottom:0;}
+
+  .chapter{margin-top:64px;}
+  .chapter-head{display:flex;align-items:flex-start;gap:18px;padding-bottom:14px;border-bottom:1px solid var(--ink);}
+  .chapter-no{font-family:var(--serif);font-size:13px;letter-spacing:.2em;color:var(--accent);padding-top:8px;white-space:nowrap;}
+  .chapter-title{font-family:var(--serif);font-size:27px;margin:0;font-weight:600;line-height:1.4;}
+  .chapter-desc{margin:14px 0 0;color:var(--ink-2);font-size:15.5px;line-height:1.85;}
+
+  figure.illus{margin:26px 0 8px;}
+  figure.illus img{width:100%;display:block;border:1px solid var(--rule);}
+  figure.illus figcaption{font-family:var(--mono);font-size:11px;color:var(--muted);padding-top:9px;letter-spacing:.06em;line-height:1.7;}
+
+  .item{margin-top:38px;padding-top:30px;border-top:1px solid var(--rule-soft);}
+  .item:first-of-type{border-top:none;}
+  .item-head{display:flex;gap:16px;align-items:baseline;}
+  .item-no{font-family:var(--serif);font-size:34px;line-height:1;color:var(--accent);font-weight:600;min-width:44px;}
+  .item-title{font-family:var(--serif);font-size:22px;margin:0;font-weight:600;line-height:1.45;}
+  .repo{
+    font-family:var(--mono);font-size:14px;color:var(--navy);
+    background:#EDF1F3;padding:1px 7px;border-radius:2px;letter-spacing:-.01em;word-break:break-all;
+  }
+  .tags{margin:12px 0 16px;display:flex;flex-wrap:wrap;gap:7px;}
+  .tag{
+    font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;
+    padding:2px 9px;border:1px solid var(--rule);color:var(--muted);
+    text-transform:uppercase;white-space:nowrap;
+  }
+  .tag.hot{border-color:var(--accent);color:var(--accent);background:var(--accent-soft);}
+  .item p{margin:0 0 15px;font-size:16px;line-height:1.88;}
+  .item p:last-child{margin-bottom:0;}
+  .why{margin:18px 0 0;padding:18px 22px;background:var(--card);border-left:2px solid var(--navy);}
+  .why-label{
+    font-family:var(--mono);font-size:10.5px;letter-spacing:.22em;color:var(--navy);
+    display:block;margin-bottom:8px;font-weight:600;
+  }
+  .why p{margin:0 0 12px;font-size:15.5px;line-height:1.85;}
+  .why p:last-child{margin:0;}
+  code{font-family:var(--mono);font-size:13.5px;background:#EDEAE3;padding:1px 5px;border-radius:2px;color:#2C3237;}
+
+  .notes{margin-top:64px;}
+  .notes h2{
+    font-family:var(--serif);font-size:25px;margin:0 0 6px;font-weight:600;
+    padding-bottom:12px;border-bottom:1px solid var(--ink);
+  }
+  .notes ol{margin:22px 0 0;padding-left:0;list-style:none;counter-reset:n;}
+  .notes li{
+    counter-increment:n;position:relative;padding-left:34px;margin-bottom:16px;
+    font-size:15px;line-height:1.85;
+  }
+  .notes li::before{
+    content:counter(n,decimal-leading-zero);
+    position:absolute;left:0;top:2px;font-family:var(--mono);font-size:11px;
+    color:var(--accent);letter-spacing:.05em;
+  }
+  .notes li b{font-weight:600;}
+
+  .caveat{
+    margin-top:56px;padding:24px 26px;background:#F7F4EE;border:1px solid var(--rule-soft);
+    font-size:13px;line-height:1.8;color:var(--ink-2);
+  }
+  .caveat h3{font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;color:var(--muted);margin:0 0 10px;text-transform:uppercase;}
+  .caveat ul{margin:0;padding-left:18px;}
+  .caveat li{margin-bottom:7px;}
+
+  footer{
+    margin-top:44px;padding-top:18px;border-top:2px solid var(--ink);
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
+    font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.1em;
+  }
+
+  @media (max-width:680px){
+    h1.title{font-size:34px;}
+    .chapter-title{font-size:22px;}
+    .item-title{font-size:19px;}
+    .item-no{font-size:26px;min-width:34px;}
+    .shell{padding:0 18px 60px;}
+    .lead{padding:22px;}
+  }
+  @media print{
+    body{background:#fff;}
+    .item{page-break-inside:avoid;}
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <div class="masthead">
+    <div class="brand">GITHUB 开源周报</div>
+    <div class="meta">2026 · WEEK 45 · 10.31—11.06</div>
+  </div>
+
+  <header class="cover">
+    <div class="kicker">Vol. 03 &nbsp;/&nbsp; 十则值得关注的开源动态</div>
+    <h1 class="title">为 Agent <em>重铺地基</em></h1>
+    <p class="subtitle">GitHub 用代号 Rubicon 的新存储架构，把单仓推送量目标提到每秒 7,200 次、并发 agent 5,000 个；<br>同一周，技能被正式登记为依赖项，而 fork 提权最常用的那个触发器即将默认关闭。</p>
+    <figure class="cover-figure">
+      <img src="assets/cover.png" alt="发布封面图：为 Agent 重铺地基">
+      <div class="cover-caption">发布封面图（16:9，可直接用作平台头图）· 主标题「为 Agent 重铺地基」· 四条关键词：7,200 次/秒 ／ apm.yml ／ 5.28 s ／ 12-02</div>
+    </figure>
+  </header>
+
+  <section class="lead">
+    <h2>Editor's Note</h2>
+    <p>本周主线只有一句话：<strong>GitHub 先动手改了自己的存储层</strong>，因为 agent 的写入模式已经不是"人提交代码"那一套。</p>
+    <p>这不是一次常规扩容。旧架构的天花板写在实现里——一个 blob 同时只允许一个条件写在途，于是吞吐上限就是"一次往返一次写"。要支撑每秒数千次 push，必须承认一件事：一次 push 里真正需要达成顺序一致的，只有引用更新那一小块数据。承认了这一点，其余的都可以拆走。</p>
+    <p>同一周还有两条配套动作：技能被 Dependabot 正式登记为可追踪版本的依赖项；<code>pull_request_target</code> 这个 fork 提权最常用的入口，将在 12 月 2 日默认关闭。</p>
+    <p>地基在动，上层也在重排——平台方开始抢"计算机使用权"，控制面成了新战场，而两个项目用数字提醒：能力上限往往不是模型给的。</p>
+  </section>
+
+  <!-- ================= 第一章 ================= -->
+  <section class="chapter">
+    <div class="chapter-head">
+      <div class="chapter-no">第一章</div>
+      <h2 class="chapter-title">GitHub 先改了自己的地基</h2>
+    </div>
+    <p class="chapter-desc">一个存储架构的重写、一个本地工作区工具的走红、两条供应链规则的落地。三件事都在改同一条默认假设：开发是"一次一个人、一次一件事"的串行活动。</p>
+
+    <figure class="illus">
+      <img src="assets/fig_storage.png" alt="Rubicon 架构与关键数字">
+      <figcaption>图表 · Project Rubicon 的分层结构与三个关键数字。旧 Blob 写前日志方案的实测上限是每秒数百次写，新架构的设计目标是同一仓库每秒 7,200 次 push、5,000 个并发 agent，相差约两个数量级。</figcaption>
+    </figure>
+
+    <article class="item">
+      <div class="item-head">
+        <div class="item-no">01</div>
+        <h3 class="item-title">为 5,000 个并发 agent 重写 Git 存储</h3>
+      </div>
+      <div class="tags">
+        <span class="tag hot">本周头条</span>
+        <span class="repo">github.blog / Rubicon</span>
+        <span class="tag">Git</span><span class="tag">基础设施</span>
+      </div>
+      <p>11 月 5 日，GitHub 工程博客发布《Inside GitHub's new Git storage architecture》，公开代号 <strong>Project Rubicon</strong> 的新一代 Git 存储架构。项目 2026 年 5 月立项，目前处于 limited private preview，计划明年初扩大范围。</p>
+      <p>它要解决的问题可以量化。当前 GitHub 上最繁忙的仓库，每秒写入最多几十次，且多为短时突发；Rubicon 的设计目标是<strong>单仓库每秒 7,200 次 push、同一仓库 5,000 个并发 agent</strong>，比现有规模高至少两个数量级。原文给出的铺垫是：某单仓库的日请求量从 3 月的 4,400 万涨到 5 月的 1.81 亿，四倍，且仍在指数轨迹上。</p>
+      <p>旧路线的失败被写得很具体。若直接在对象存储上做引用状态的写前日志，一个 blob 同时只允许一个条件写在途，吞吐天花板就是"一次往返一次写"，实测只有每秒数百次；若按引用哈希拆成多个 segment blob，写能并行，但每次读都要检查所有 segment，读取速度取决于最慢的那个——用写延迟换了读延迟，而读比写多几个数量级。</p>
+      <p>新架构的拆法是四件事：<strong>Spokes</strong> 负责路由、分区、租户隔离与缓存热度；<strong>Virtual Replicas</strong> 是无状态计算集群，本地磁盘只当缓存，可随时重建、按流量增减；所有不可变的 pack 与索引放进 <strong>Azure Blob Storage</strong>；引用单独交给 <strong>Ref-CAS</strong>——一个只为引用设计的复制日志服务，每个更新是一次由多数派提交的 CAS 事务，只锁它触及的引用，从不持有或校验对象数据，提交后拿到 LSN，仓库版本就是最新 LSN。压缩与 GC 被整体挪到后台独立节点，按 pack 哈希分片、用租约认领，单分片同一时刻只有一个节点在压，加节点即加吞吐。</p>
+      <div class="why">
+        <span class="why-label">Why it matters</span>
+        <p>核心洞察只有一句：<strong>一次 push 里真正需要达成顺序一致的，只有引用更新这一小块数据</strong>。把其余全部并行掉，是这个架构能提升两个数量级的原因。</p>
+        <p>对 agent 而言，push 延迟不是体验问题而是步进成本。原文写得很直白——"An agent waits on each push before it moves to its next step"，一个 agent 卡在 push 上，整条任务链就停在那里。</p>
+        <p>对自建系统的人，这套组合是可抄的参考架构：不可变对象进对象存储、可变指针进专用 CAS 日志、维护工作挪到独立后台、计算层无状态。它也预告了下一步：Git 协议本身要改——免 clone 读取、原子提交 API、事件流、按类型分 pack、部分副本、物化视图、缩容到零。</p>
+      </div>
+    </article>
+
+    <article class="item">
+      <div class="item-head">
+        <div class="item-no">02</div>
+        <h3 class="item-title">并行 agent 缺的不是模型，是工作区</h3>
+      </div>
+      <div class="tags">
+        <span class="repo">max-sixty/worktrunk</span>
+        <span class="tag hot">本周 +1,261</span><span class="tag">Rust</span><span class="tag">开发工具</span>
+      </div>
+      <p>Worktrunk 是一个 Git worktree 管理 CLI，Rust 实现，本周新增 1,261 星，总量 11,485。它的定位写得很克制：<strong>为并行 AI agent 工作流设计的 worktree 管理工具</strong>。</p>
+      <p>Git worktree 本身是原生能力，可以让同一仓库在多个目录下检出不同分支，天然适合"几个 agent 同时改不同的事"。但原生命令在路径、命名、清理、分支归属上都要手工处理，一旦 agent 数量上来，管理成本超过收益。Worktrunk 把这层封起来。</p>
+      <div class="why">
+        <span class="why-label">Why it matters</span>
+        <p>把本周两条放在一起看，会发现同一个问题被从两端解决：<strong>Rubicon 在服务端</strong>让"多个 agent 同时写一个仓库"成立，<strong>Worktrunk 在本地</strong>让"多个 agent 同时占用工作区"成立。</p>
+        <p>这也是一个可预期的方向：agent 并行化之后，瓶颈会从模型能力转移到协作原语。工作区、分支、锁、评审队列这些老东西会被重新审视一遍，而不会诞生全新的抽象。</p>
+      </div>
+    </article>
+
+    <figure class="illus">
+      <img src="assets/fig_supply.png" alt="技能进入依赖图与 pull_request_target 时间线">
+      <figcaption>图表 · 左：Dependabot 通过 <code>apm.yml</code> 与 <code>apm.lock.yaml</code> 管理 agent 组件的版本，但只做 version updates，不做 security updates。右：<code>pull_request_target</code> 的默认阻断时间线，11-09 与 11-16 各有两小时灰度强制。</figcaption>
+    </figure>
+
+    <article class="item">
+      <div class="item-head">
+        <div class="item-no">03</div>
+        <h3 class="item-title">供应链的两条轨道：一条在建，一条在关</h3>
+      </div>
+      <div class="tags">
+        <span class="tag hot">本周必做</span>
+        <span class="repo">Dependabot / GitHub Actions</span>
+        <span class="tag">供应链安全</span>
+      </div>
+      <p>11 月 3 日，Dependabot 的版本更新开始支持 Agent Package Manager（APM）。配置上在 <code>.github/dependabot.yml</code> 里加一个 <code>apm</code> 条目，指定含 <code>apm.yml</code> 的目录与更新计划，Dependabot 就会为其中声明的 git 依赖开 PR 升版本，并在 <code>apm.lock.yaml</code> 存在时重新生成锁文件。覆盖对象是 agent 的 skills、prompts 与 instructions。</p>
+      <p>边界也写清楚了：<strong>只支持版本更新，不支持安全更新</strong>；只更新 <code>apm.yml</code> 中受支持的 git 依赖。github.com 全套餐可用，GHES 要等 3.24。</p>
+      <p>11 月 2 日，另一条更硬的规则公布：自 <strong>12 月 2 日</strong>起，公开仓库的 GitHub Actions 将默认阻止 <code>pull_request_target</code> 事件，除非 Actions 事件策略显式允许。原因是该触发器运行在基仓库上下文中并能读取 secrets，一旦执行 fork 的代码即失守——这是 fork 提权最常用的入口。范围仅限公开仓库（Free、Team、Enterprise Cloud），私有库、内部库与 GHES 不受影响。现在起处于评估模式，只警告不拦截；11 月 9 日与 11 月 16 日各有两小时灰度强制（UTC 16:00—18:00），被拦的工作流会直接失败。放行建议用 workflow file targeting 精确指定文件，而不是整类放开。</p>
+      <div class="why">
+        <span class="why-label">Why it matters</span>
+        <p>两件事同周发生，指向同一个判断：技能从"一段可以被复制的文本"变成了"一个需要追踪版本的包"，于是它必须走软件供应链那套制度。</p>
+        <p>但节奏值得留意——<strong>先接上的是"能升级"，不是"能体检"</strong>。Dependabot 明说不支持 security updates。上一期已有一条实证：4.2 万个公开技能中 26.1% 含至少一个漏洞、5.2% 表现出可能的恶意意图。管住版本，不等于管住风险。</p>
+        <p><code>pull_request_target</code> 那条是本周最该行动的一项：影响面广、截止日明确，而且现在就能自查。</p>
+      </div>
+    </article>
+  </section>
+
+  <!-- ================= 第二章 ================= -->
+  <section class="chapter">
+    <div class="chapter-head">
+      <div class="chapter-no">第二章</div>
+      <h2 class="chapter-title">平台方在抢"计算机使用权"</h2>
+    </div>
+    <p class="chapter-desc">agent 要落地，缺的往往不是推理能力，而是一台能开、能扔、能搬走的机器，以及一套"做错了能知道"的反馈契约。</p>
+
+    <figure class="illus">
+      <img src="assets/fig_computer.png" alt="像素坐标与无障碍 ref 两种定位方式对比">
+      <figcaption>图表 · 两种 computer use。左：像素坐标的失败是静默的——点偏了也算成功；右：无障碍 ref 的失败是显式的，错误码本身就是恢复策略的输入。底部是 agent 运行环境的三种形态。</figcaption>
+    </figure>
+
+    <article class="item">
+      <div class="item-head">
+        <div class="item-no">04</div>
+        <h3 class="item-title">Vercel 补齐桌面侧：失败必须可判</h3>
+      </div>
+      <div class="tags">
+        <span class="repo">vercel-labs/agent-desktop</span>
+        <span class="tag hot">单日 +2,173</span><span class="tag">Rust</span><span class="tag">Computer Use</span>
+      </div>
+      <p>Vercel Labs 的 agent-desktop 是一个面向 AI agent 的桌面操作 CLI，Rust 写成，通过 C 库暴露 FFI 供其他语言调用，链路是 CLI → C 库 → core → PlatformAdapter → 目标应用。单日新增 2,173 星，总量 16,764。</p>
+      <p>它的工作方式是 <strong>observe–act</strong>：先快照目标应用的无障碍树，拿到每个元素带 <code>ref</code> 的标识，再按 ref 执行点击、赋值、选择、滚动、组合键。原始坐标（<code>--xy</code>）作为回退保留，但文档明确它不提供窗口身份与 ref 保证，责任转移给调用方。三平台都已接通：macOS 走 Accessibility API，Windows 走 UIA 与 COM，Linux 走 AT-SPI 与 X11/Wayland。</p>
+      <p>真正值得抄的是<strong>错误契约</strong>。它定义了结构化错误码并给出退出码：<code>INVALID_ARGS</code>、<code>APP_NOT_FOUND</code>、<code>SNAPSHOT_NOT_FOUND</code>、<code>STALE_REF</code>、<code>AMBIGUOUS_TARGET</code>、<code>ELEMENT_NOT_FOUND</code>、<code>POLICY_DENIED</code>、<code>APP_UNRESPONSIVE</code>、<code>TIMEOUT</code>，每个错误带 <code>recovery</code>（该怎么恢复）与 <code>disposition</code>（是否可重试）。UI 变化后旧 ref 返回 <code>STALE_REF</code> 并要求重取；不可达元素被显式拒绝而不是静默失败。</p>
+      <p>安全侧的分量也不轻：privacy scan 与 redaction gate 防止私有桌面数据经诊断信息外泄，安全输入值（如密码框）默认不回传；<code>check-architecture.sh</code> 用词法分析器限制 crate 依赖——core 只能依赖白名单、只有 binary 与 FFI 能碰平台 crate、平台 crate 之间禁止互相依赖，规则失效则闸门自身失败；发布走 attestation。</p>
+      <div class="why">
+        <span class="why-label">Why it matters</span>
+        <p>computer use 的可靠性分水岭不在模型，而在<strong>失败是否可判</strong>。像素派每次都要重新截整屏，换分辨率、开暗色模式、弹一个通知，坐标就偏了，而且偏了不报错——点错地方也算成功。语义派的失败是显式的，而错误码本身就是恢复策略的输入。</p>
+        <p>这也是它为什么能被 agent 用：agent 需要的不是"能做"，而是"做错了能知道，并且知道下一步怎么办"。</p>
+      </div>
+    </article>
+
+    <article class="item">
+      <div class="item-head">
+        <div class="item-no">05</div>
+        <h3 class="item-title">NVIDIA 卖的不再是模型，是数据的语义层</h3>
+      </div>
+      <div class="tags">
+        <span class="repo">NVIDIA/auto-ontology</span>
+        <span class="tag hot">当日榜首 +2,707</span><span class="tag">Python</span><span class="tag">检索</span>
+      </div>
+      <p>auto-ontology 是 NVIDIA 开源的 Python 框架，用于在数据之上构建语义化、图结构的推理层，主打确定性查询生成、更好的上下文检索与可解释性。11 月 5 日单日新增 2,707 星，位列当日榜首。</p>
+      <p>它从数据库 schema 与外键自动推断语义连接路径，构成一张本体图；查询由图结构约束生成，因此同一问题可以复现，而不是让模型每次自由写一遍 SQL。可观测性做得比多数同类项目细：每次预测落一条记录，包含所用本体图、引擎与 prompt 版本、每条边的来源、模型、查询、耗时、以及结果（含失败）。接入方式三种——MCP、带签名的 Skills、REST（含 SSE 流式）。</p>
+      <p>模型按角色分工（REASONING / NON_REASONING / EMBED / RERANK），默认走 NVIDIA Nemotron 系列；连接器约十个，含 Postgres 与 Databricks；预测能力对接 Kumo 的关系型引擎。边界也写得很硬：超出预算时<strong>拒绝而非截断</strong>（<code>KUMO_MAX_TABLES</code> 默认 20 表），并且不接受外部贡献。</p>
+      <div class="why">
+        <span class="why-label">Why it matters</span>
+        <p>和上一期的 Graphify 是同一条路线的两个样本：Graphify 把代码库建成可遍历的图，auto-ontology 把数据库建成可遍历的图。共同点是<strong>用结构约束换确定性</strong>，而不是靠向量相似度碰运气。</p>
+        <p>"拒绝而非截断"这个设计值得单独记一笔。多数系统在超预算时会悄悄降级，给出一个看起来正常但实际不完整的答案；把拒绝做成一等行为，等于承认"我不知道"是合法输出。这条在 agent 场景里比精度更重要。</p>
+      </div>
+    </article>
+
+    <article class="item">
+      <div class="item-head">
+        <div class="item-no">06</div>
+        <h3 class="item-title">非 AI 的一条：本地云仿真重新变成刚需</h3>
+      </div>
+      <div class="tags">
+        <span class="repo">floci-io/floci</span>
+        <span class="tag hot">单日 +784</span><span class="tag">Java</span><span class="tag">基础设施</span>
+      </div>
+      <p>Floci 是一个本地 AWS 模拟器，Java 实现，自我描述是"轻、松、永久免费"，直接对着 LocalStack 的收费模式来。11 月 5 日单日新增 784 星，总量 30,365。</p>
+      <div class="why">
+        <span class="why-label">Why it matters</span>
+        <p>这是本周榜上少见的纯基础设施项目，值得当作"AI 热度外溢"的样本：agent 要在云上做验证，就需要一个能随便起、随便删、不产生账单的环境。串行开发时，一个共享的测试环境够用；并行 agent 时，每个任务都要自己的一套。</p>
+        <p>和上周的 ghidra 12.2 是同一类观察——当 AI 把注意力吸走之后，真正被重新需要的是那些"能提供可丢弃环境"和"能提供确定性分析"的工具。顺带一提，"永久免费"出现在这个品类的描述里，说明本地仿真已经从开发者便利变成了基础设施级竞争。</p>
+      </div>
+    </article>
+  </section>
+
+  <!-- ================= 第三章 ================= -->
+  <section class="chapter">
+    <div class="chapter-head">
+      <div class="chapter-no">第三章</div>
+      <h2 class="chapter-title">控制面：agent 的遥控器成了新战场</h2>
+    </div>
+    <p class="chapter-desc">本周星数榜第一不是模型，不是技能，而是一个"控制面"——它不生产能力，只管住能力怎么被调用、被观察、被批准。</p>
+
+    <figure class="illus">
+      <img src="assets/fig_rank.png" alt="本周星数榜前十">
+      <figcaption>图表 · 第 45 周新增星数前十。实心为本期收录，灰色为前几期已推送，避免重复。底部为 11-05 单日口径补充，与周榜不可直接相加。</figcaption>
+    </figure>
+
+    <article class="item">
+      <div class="item-head">
+        <div class="item-no">07</div>
+        <h3 class="item-title">本周第一：把 agent 关进一个界面里</h3>
+      </div>
+      <div class="tags">
+        <span class="repo">pingdotgg/t3code</span>
+        <span class="tag hot">本周 +14,580</span><span class="tag">TypeScript</span><span class="tag">Agent 工具</span>
+      </div>
+      <p>T3 Code 是本周新增星数第一的仓库，+14,580，总量 48,241，已有 9,616 次提交。它的自我定位不是编辑器，而是 <strong>"agent harness control surface"</strong>——用一个尽可能好的移动端（iOS / Android）、Web 端与 Electron 桌面端，去控制跑在你机器上的 agent。</p>
+      <p>接法很直接：本机已经配好 Claude Code、Codex、Cursor、Grok Build、OpenCode、Google Antigravity 或 fx 的话，T3 Code 就能接管它们。作者的原话是"我们不卖东西"，做它的原因是现有的 Codex 桌面端、Conductor、Claude Desktop、Cursor Glass 都没达到他们的标准，并且希望"如果方向错了，你有全部东西可以 fork 出你想要的编辑器"。当前极早期，基本不接受贡献。</p>
+      <p>一个细节更值得记：仓库的 CONTRIBUTING 明确写着，<strong>会关闭由 Gemini 或 Muse Wonder 撰写的 PR</strong>。</p>
+      <div class="why">
+        <span class="why-label">Why it matters</span>
+        <p>战场正在从"谁的模型强"移到"谁握着遥控器"。agent 跑在谁的界面里，谁就掌握上下文、注意力与审批时机——这层不比模型层次要，而它现在被一个个人项目抢到了第一。</p>
+        <p>它自己也是一个治理样本：一个高热度开源项目公开拒绝某一类模型生成的 PR。今年这类声明会越来越多，而它提出的问题没有标准答案——拒的是内容质量，还是产出方式？</p>
+        <p>第三层观察：9,616 次提交里大量带 <code>Co-authored-by: Claude</code>。这个项目本身就是 agent 大规模产出的产物，却又在门口拦机器写的 PR。这种自相矛盾恰好是当下最真实的状态。</p>
+      </div>
+    </article>
+
+    <article class="item">
+      <div class="item-head">
+        <div class="item-no">08</div>
+        <h3 class="item-title">把"一台机器"做成产品交付物</h3>
+      </div>
+      <div class="tags">
+        <span class="repo">milind-soni/OpenMausBot</span>
+        <span class="tag hot">本周 +5,847</span><span class="tag">TypeScript</span><span class="tag">沙箱</span>
+      </div>
+      <p>OpenMausBot（对外品牌 MausBot）是 Grok Bot 的开源替代，Apache-2.0，本周 +5,847，总量 13,222。它的核心不是聊天界面，而是<strong>给每个 bot 配一台"computer"</strong>，并且这台机器有三种形态：云端托管实例、本地虚拟机、用户自有 VPS。</p>
+      <p>迁移路径设计得比较认真：在自有服务器上跑一个 connector 容器，只开单向出站 WebSocket，管理侧不开 shell，命令白名单限定为 start / stop / restart / update / status / backup / restore 等；隔离上支持 Docker 与 Podman rootless、AppArmor 与 seccomp、每个 bot 独立的浏览器 daemon 与 Chrome 进程组。</p>
+      <p>安全取舍写得很坦率：威胁模型明确"默认全权限、不出审批提示、沿用引擎原生权限"，并说明这是有意设计。</p>
+      <div class="why">
+        <span class="why-label">Why it matters</span>
+        <p>它把"bot 的运行环境"当成产品的一部分交付，而不是丢给用户自己配。这是 agent 产品化绕不开的一步——<strong>能力上限往往不是模型给的，而是运行环境给的</strong>。</p>
+        <p>"默认全权限"是明示的取舍，不是疏忽。这决定了它适合个人实验、不适合企业场景；看一个项目时，先读它的威胁模型比读功能列表更有信息量。</p>
+        <p>还有一个成本信号：Cloudflare 隧道池已经 2000/2000 用满，为此设计了"30 天未配对手机则暂停 HTTPS 地址"的策略。"给每个 bot 一台机器"这件事，成本结构还没被解决。</p>
+      </div>
+    </article>
+  </section>
+
+  <!-- ================= 第四章 ================= -->
+  <section class="chapter">
+    <div class="chapter-head">
+      <div class="chapter-no">第四章</div>
+      <h2 class="chapter-title">把数字读准</h2>
+    </div>
+    <p class="chapter-desc">两个项目本周都在用数字说话。一个把质量标准变成了可执行的闸门，另一个把内存墙的位置量了出来。共同点是：它们都给出了可以被核对的数，而不是"可以运行"。</p>
+
+    <article class="item">
+      <div class="item-head">
+        <div class="item-no">09</div>
+        <h3 class="item-title">把治理写进创作流程，而不是事后检查</h3>
+      </div>
+      <div class="tags">
+        <span class="repo">calesthio/OpenMontage</span>
+        <span class="tag hot">本周 +3,743</span><span class="tag">Python</span><span class="tag">AGPLv3</span>
+      </div>
+      <p>OpenMontage 自称第一个开源的 agent 式视频制作系统。它的架构选择很有意思：<strong>不自带编排器</strong>。Python 只提供工具与持久化，AI 编码助手本身就是 orchestrator；流水线用 YAML 定义，技艺用 Markdown 传授，人可读、可改。</p>
+      <p>规模是 12 条流水线、100+ 工具、700+ 技能文件。流水线覆盖解说动画、动态图形、数字人、电影感剪辑、长视频切片、纪录蒙太奇、本地化配音、播客再利用、屏幕演示、口播等；每条都走同一套阶段：research → proposal → script → scene_plan → assets → edit → compose。工具按目录分类并由注册表自动发现，选型用 7 维度评分（任务匹配 30%、质量 20%、控制力 15%、可靠性 15%、成本 10%、延迟 5%、连续性 5%），胜出工具与所有备选、得分、理由一起写进决策审计日志。</p>
+      <p>真正的差异在治理。人工审批门是强制的：proposal、script、scene_plan、assets、publish 都要停下等签字，未记录批准的阶段，checkpoint 写入器直接拒绝。pre-compose 阶段会做交付承诺校验——如果声明"运动为主"却有 80% 是静图，或幻灯片风险评分越界，就<strong>阻止渲染</strong>。渲染后自审：ffprobe 校验、四处抽帧查黑帧与破损叠加、音频电平、字幕完整性，不通过则不呈现。成本有三档模式（observe / warn / cap），单次操作审批阈值默认 0.50 美元，总预算上限默认 10 美元。示例片"THE LAST BANANA"总成本 1.33 美元。</p>
+      <div class="why">
+        <span class="why-label">Why it matters</span>
+        <p><strong>"拒绝渲染"比"生成失败"更值得抄</strong>。前者是质量标准变成了可执行闸门，后者只是报错。内容生产类 agent 目前最大的问题不是产不出，而是产出不可控——把审批、校验、预算三件事写进流程，是把不可控变成可对账。</p>
+        <p>1.33 美元这个数字也有意义：这是内容生产 agent 第一次给出可复现、可对账的单价，而不是"取决于用量"。</p>
+        <p>需要说清的代价：它必须绑定一个 AI 编码助手，没有就只是一个工具库；不是一句提示出片；本地 LLM 尚未落地；而且各文件口径不一致（README 说 12 条流水线 / 100+ 工具 / 700+ 技能，首版提交记的是 11 条 / 47 工具 / 124 技能）。</p>
+      </div>
+    </article>
+
+    <figure class="illus">
+      <img src="assets/fig_reality.png" alt="2.78 万亿参数跑在单 CPU 上的数字拆解">
+      <figcaption>图表 · 把"能跑"翻译成可比较的数字：2.78 万亿参数、8.24 GB 内存、5.28 秒每个 token，约合 0.19 token/秒。底下那条提交记录说明瓶颈在读盘调度而非算力。</figcaption>
+    </figure>
+
+    <article class="item">
+      <div class="item-head">
+        <div class="item-no">10</div>
+        <h3 class="item-title">2.78 万亿参数跑在单 CPU：这不是胜利，是测出了墙的位置</h3>
+      </div>
+      <div class="tags">
+        <span class="repo">FareedKhan-dev/kimi-k3-in-c</span>
+        <span class="tag hot">本周热议</span><span class="tag">C99</span><span class="tag">推理</span>
+      </div>
+      <p>这个项目把 Kimi K3 的 2.78 万亿参数跑在一颗 CPU 上，内存占用 8.24 GB，纯 C99，无 BLAS、无框架、无 GPU。四个手段各解决一层：<strong>MXFP4</strong> 量化把权重压到 4 bit 微缩放浮点，先让体积进得来；<strong>MoE</strong> 只读 top-k 命中的专家，其余留在盘上；<strong>O_DIRECT</strong> 绕过页缓存，按 1 MiB 对齐块直读，避免污染缓存；<strong>AVX2</strong> 与线性注意力在 CPU 上做 SIMD 计算。</p>
+      <p>实测数字是 <strong>5.28 秒每个 token</strong>，也就是 0.19 token/秒。</p>
+      <p>最能说明瓶颈位置的，是一条提交记录：把每个专家的读取拆成 1 MiB 分块后，稳态解码从 5.602 秒降到 5.281 秒——只改了读盘调度，输出的 token 完全一致。</p>
+      <div class="why">
+        <span class="why-label">Why it matters</span>
+        <p>这类项目通常被读成"消费级硬件也能跑大模型"，但数字说的是相反的事：0.19 token/秒意味着单次交互要等五秒，<strong>这不是可交互的速度</strong>。真正的结论是内存墙的位置——墙在带宽，不在 FLOPS。</p>
+        <p>这个结论有实用价值：它划出了本地推理的可行边界。批量处理、离线转写、长文档后台任务都成立；实时对话不成立。看到"能在 X 上跑"的说法时，先问 s/token。</p>
+        <p>它也是一份诚实的性能报告样板：给出 5.28 s/token，而不是"可以运行"。项目里那条 5.602 → 5.281 的优化记录，比任何 benchmark 图都更能说明系统瓶颈在哪。</p>
+      </div>
+    </article>
+  </section>
+
+  <!-- ================= 短讯 ================= -->
+  <section class="notes">
+    <h2>本周短讯</h2>
+    <ol>
+      <li><b>Copilot 进 Xcode 与 JetBrains Air</b>（11-03 / 11-04）：宿主继续扩张，苹果生态与 JetBrains 新编辑器都已接入。</li>
+      <li><b>新 PR 概览页进入公开预览</b>（11-05）：PR 的信息密度与导航重做。</li>
+      <li><b><code>ACCESSIBILITY.md</code> 获得官方展示位</b>（11-05）：无障碍目标、已知障碍、支持环境、对贡献者的期望、反馈流程，变成仓库一级文件。</li>
+      <li><b>用量指标 API 扩围</b>（11-03 / 11-05）：BYOK 与企业自定义模型计入统计，新增代码评审细节与"已处理率"，并能标记遥测缺失与版本落后。</li>
+      <li><b>CodeQL 2.27.3 / 2.27.4</b>：Python 3.15 特性支持、JSON 数据扩展、查询元数据与准确性改进。</li>
+      <li><b>Game Off 2026 主题为 SHIFT</b>（11-01）：第 14 届为期一个月的游戏开发挑战赛开跑。</li>
+    </ol>
+  </section>
+
+  <div class="caveat">
+    <h3>口径说明</h3>
+    <ul>
+      <li>星数来自第三方 Trending 榜（git-trending-rank）在 11-05 与第 45 周周榜的抓取，可能与 GitHub 实时值有偏差；周榜窗口为 11.02—11.06。</li>
+      <li>周榜新增数与单日新增数不可相加，正文与图表已分别标注来源口径。</li>
+      <li>Project Rubicon 处于 limited private preview，文中数字为官方给出的设计目标与实测值，非生产环境承诺。</li>
+      <li>OpenMontage 各文件口径不一致，正文按 README 标注并保留首版数字对照；<code>pull_request_target</code> 的默认规则仍处评估模式，11-09 与 11-16 为灰度强制窗口，12-02 正式生效。</li>
+    </ul>
+  </div>
+
+  <footer>
+    <div>GITHUB 开源周报 · VOL.03 · 2026-11-06</div>
+    <div>10 条动态 / 6 张配图 / 4 章</div>
+  </footer>
+
+</div>
+</body>
+</html>

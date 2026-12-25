@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GitHub 开源周报 · 2026 第 44 周</title>
+<style>
+  :root{
+    --paper:#F2EEE6;
+    --card:#FBF9F5;
+    --ink:#16191D;
+    --ink-2:#3C454D;
+    --muted:#6B757E;
+    --rule:#DCD4C6;
+    --rule-soft:#E8E2D7;
+    --accent:#B8411E;
+    --accent-soft:#F0E2DA;
+    --navy:#1C3A4E;
+    --serif:"Songti SC","Noto Serif SC",Georgia,"Times New Roman",serif;
+    --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    --mono:"SF Mono",Consolas,"Courier New",monospace;
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--sans);
+    font-size:16px;
+    line-height:1.85;
+    letter-spacing:.01em;
+  }
+  .shell{max-width:940px;margin:0 auto;padding:0 28px 80px;}
+
+  /* ---------- masthead ---------- */
+  .masthead{
+    display:flex;align-items:baseline;justify-content:space-between;
+    padding:34px 0 14px;border-bottom:2px solid var(--ink);flex-wrap:wrap;gap:8px;
+  }
+  .masthead .brand{
+    font-family:var(--serif);font-size:15px;letter-spacing:.34em;font-weight:600;
+  }
+  .masthead .meta{
+    font-family:var(--mono);font-size:11.5px;color:var(--muted);letter-spacing:.14em;
+  }
+
+  /* ---------- cover ---------- */
+  .cover{padding:44px 0 0;}
+  .kicker{
+    font-family:var(--mono);font-size:11.5px;letter-spacing:.3em;color:var(--accent);
+    text-transform:uppercase;margin-bottom:22px;
+  }
+  h1.title{
+    font-family:var(--serif);font-size:50px;line-height:1.22;margin:0 0 8px;
+    font-weight:600;letter-spacing:-.01em;
+  }
+  h1.title em{font-style:normal;color:var(--accent);}
+  .subtitle{
+    font-family:var(--serif);font-size:19px;color:var(--ink-2);margin:0 0 30px;
+    font-weight:400;line-height:1.6;
+  }
+  .cover-figure{margin:0 0 10px;position:relative;}
+  .cover-figure img{width:100%;display:block;border:1px solid var(--rule);}
+  .cover-caption{
+    font-family:var(--mono);font-size:11px;color:var(--muted);
+    padding-top:9px;letter-spacing:.08em;
+  }
+
+  /* ---------- lead ---------- */
+  .lead{
+    margin:40px 0 0;padding:30px 34px;background:var(--card);
+    border:1px solid var(--rule);border-left:3px solid var(--accent);
+  }
+  .lead h2{
+    font-family:var(--mono);font-size:11.5px;letter-spacing:.26em;color:var(--accent);
+    margin:0 0 14px;font-weight:600;text-transform:uppercase;
+  }
+  .lead p{margin:0 0 14px;font-size:17px;line-height:1.85;}
+  .lead p:last-child{margin-bottom:0;}
+  .lead strong{font-weight:700;}
+
+  /* ---------- section ---------- */
+  .chapter{margin-top:64px;}
+  .chapter-head{
+    display:flex;align-items:flex-start;gap:18px;
+    padding-bottom:14px;border-bottom:1px solid var(--ink);
+  }
+  .chapter-no{
+    font-family:var(--serif);font-size:13px;letter-spacing:.2em;
+    color:var(--accent);padding-top:8px;white-space:nowrap;
+  }
+  .chapter-title{
+    font-family:var(--serif);font-size:27px;margin:0;font-weight:600;line-height:1.4;
+  }
+  .chapter-desc{
+    margin:14px 0 0;color:var(--ink-2);font-size:15.5px;line-height:1.85;
+  }
+  figure.illus{margin:26px 0 8px;}
+  figure.illus img{width:100%;display:block;border:1px solid var(--rule);}
+  figure.illus figcaption{
+    font-family:var(--mono);font-size:11px;color:var(--muted);
+    padding-top:9px;letter-spacing:.06em;line-height:1.7;
+  }
+
+  /* ---------- item ---------- */
+  .item{
+    margin-top:38px;padding-top:30px;border-top:1px solid var(--rule-soft);
+  }
+  .item:first-of-type{border-top:none;}
+  .item-head{display:flex;gap:16px;align-items:baseline;}
+  .item-no{
+    font-family:var(--serif);font-size:34px;line-height:1;color:var(--accent);
+    font-weight:600;min-width:44px;
+  }
+  .item-title{
+    font-family:var(--serif);font-size:22px;margin:0;font-weight:600;line-height:1.45;
+  }
+  .repo{
+    font-family:var(--mono);font-size:14px;color:var(--navy);
+    background:#EDF1F3;padding:1px 7px;border-radius:2px;letter-spacing:-.01em;
+    word-break:break-all;
+  }
+  .tags{margin:12px 0 16px;display:flex;flex-wrap:wrap;gap:7px;}
+  .tag{
+    font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;
+    padding:2px 9px;border:1px solid var(--rule);color:var(--muted);
+    text-transform:uppercase;white-space:nowrap;
+  }
+  .tag.hot{border-color:var(--accent);color:var(--accent);background:var(--accent-soft);}
+  .item p{margin:0 0 15px;font-size:16px;line-height:1.88;}
+  .item p:last-child{margin-bottom:0;}
+  .why{
+    margin:18px 0 0;padding:18px 22px;background:var(--card);
+    border-left:2px solid var(--navy);
+  }
+  .why-label{
+    font-family:var(--mono);font-size:10.5px;letter-spacing:.22em;color:var(--navy);
+    display:block;margin-bottom:8px;font-weight:600;
+  }
+  .why p{margin:0 0 12px;font-size:15.5px;line-height:1.85;}
+  .why p:last-child{margin:0;}
+  code{
+    font-family:var(--mono);font-size:13.5px;background:#EDEAE3;
+    padding:1px 5px;border-radius:2px;color:#2C3237;
+  }
+
+  /* ---------- data panel ---------- */
+  .panel{
+    margin-top:26px;padding:30px 32px;background:#fff;border:1px solid var(--rule);
+  }
+  .panel-title{
+    font-family:var(--mono);font-size:11px;letter-spacing:.22em;color:var(--muted);
+    margin:0 0 24px;text-transform:uppercase;
+  }
+  .row{margin-bottom:20px;}
+  .row:last-child{margin-bottom:0;}
+  .row-label{
+    display:flex;justify-content:space-between;align-items:baseline;
+    font-size:13.5px;margin-bottom:7px;color:var(--ink-2);
+  }
+  .row-label .mult{font-family:var(--mono);font-size:11.5px;color:var(--accent);}
+  .bar{height:24px;background:#F0EDE7;position:relative;margin-bottom:5px;overflow:hidden;}
+  .bar > span:not(.bar-num){display:block;height:100%;}
+  .bar.prev > span:not(.bar-num){background:#D3CCBE;}
+  .bar.curr > span:not(.bar-num){background:var(--accent);}
+  .bar-num{
+    position:absolute;right:9px;top:0;height:24px;line-height:24px;background:none;
+    font-family:var(--mono);font-size:11px;letter-spacing:.04em;white-space:nowrap;
+  }
+  .bar.prev .bar-num{color:#3C454D;}
+  .bar.curr .bar-num{color:#fff;}
+  .panel-foot{
+    margin-top:24px;padding-top:14px;border-top:1px dotted var(--rule);
+    font-size:12.5px;color:var(--muted);line-height:1.75;
+  }
+  .split{
+    display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:8px;
+  }
+  .metric{
+    padding:18px 20px;background:#F7F4EE;border:1px solid var(--rule-soft);
+  }
+  .metric .num{
+    font-family:var(--serif);font-size:38px;line-height:1.1;color:var(--accent);
+    font-weight:600;display:block;
+  }
+  .metric .cap{font-size:12.5px;color:var(--ink-2);line-height:1.7;margin-top:6px;display:block;}
+
+  /* ---------- notes ---------- */
+  .notes{margin-top:64px;}
+  .notes h2{
+    font-family:var(--serif);font-size:25px;margin:0 0 6px;font-weight:600;
+    padding-bottom:12px;border-bottom:1px solid var(--ink);
+  }
+  .notes ol{margin:22px 0 0;padding-left:0;list-style:none;counter-reset:n;}
+  .notes li{
+    counter-increment:n;position:relative;padding-left:34px;margin-bottom:16px;
+    font-size:15px;line-height:1.85;
+  }
+  .notes li::before{
+    content:counter(n,decimal-leading-zero);
+    position:absolute;left:0;top:2px;font-family:var(--mono);font-size:11px;
+    color:var(--accent);letter-spacing:.05em;
+  }
+  .notes li b{font-weight:600;}
+
+  /* ---------- caveat / footer ---------- */
+  .caveat{
+    margin-top:56px;padding:24px 26px;background:#F7F4EE;border:1px solid var(--rule-soft);
+    font-size:13px;line-height:1.8;color:var(--ink-2);
+  }
+  .caveat h3{
+    font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;color:var(--muted);
+    margin:0 0 10px;text-transform:uppercase;
+  }
+  .caveat ol{margin:0;padding-left:18px;}
+  .caveat li{margin-bottom:7px;}
+  footer{
+    margin-top:44px;padding-top:18px;border-top:2px solid var(--ink);
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
+    font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.1em;
+  }
+
+  @media (max-width:680px){
+    h1.title{font-size:34px;}
+    .chapter-title{font-size:22px;}
+    .item-title{font-size:19px;}
+    .item-no{font-size:26px;min-width:34px;}
+    .shell{padding:0 18px 60px;}
+    .split{grid-template-columns:1fr;}
+    .lead{padding:22px;}
+    .panel{padding:22px 18px;}
+    .bar-num{font-size:10px;right:6px;}
+  }
+  @media print{
+    body{background:#fff;}
+    .item{page-break-inside:avoid;}
+    .chapter{page-break-before:auto;}
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <div class="masthead">
+    <div class="brand">GITHUB 开源周报</div>
+    <div class="meta">2026 · WEEK 44 · 10.24—10.30</div>
+  </div>
+
+  <header class="cover">
+    <div class="kicker">Vol. 02 &nbsp;/&nbsp; 十则值得关注的开源动态</div>
+    <h1 class="title">技能被<em>工业化治理</em>的<em>一周</em></h1>
+    <p class="subtitle">GitHub Universe 把平台改造成交付系统，三家云厂同周收编"官方技能"，<br>而一个 9.2 分的 PHP 漏洞提醒：基础设施的老债不接受 AI 折扣。</p>
+    <figure class="cover-figure">
+      <img src="assets/cover.png" alt="发布封面图：技能，开始被审计">
+      <div class="cover-caption">发布封面图（16:9，可直接用作平台头图）· 主标题“技能，开始被审计”，四条关键词：Universe 26 ／ PHP2Shell ／ 26.1% ／ Graphify</div>
+    </figure>
+  </header>
+
+  <section class="lead">
+    <h2>本周核心判断</h2>
+    <p>如果上周的关键词是"<strong>谁有权分发技能</strong>"，这周已经推进到"<strong>谁能证明技能是安全的</strong>"。</p>
+    <p>GitHub Universe '26 把 Copilot 从补全工具改写成编排平台，计量单位从"席位"换成" credits"；Cloudflare 开源了内部漏洞挖掘 harness 的种子技能，NVIDIA 发了技能扫描器并给出残酷数据——<strong>26.1% 的技能含漏洞、5.2% 疑似恶意</strong>；Anthropic 的知识工作插件开始用 CI 关门，不接外部 PR。</p>
+    <p>同一条线上还有两个不太一样的项目：一个把设计师的"品味"编译成 61 条可执行规则，一个干脆不用向量库、用确定性 AST 建图。它们共同说明，<strong>竞争重心正从"模型多强"移到"规则写得多准"</strong>。</p>
+    <p>唯一与 AI 无关的头条恰好是本周最该动手的事：PHP 内核两个 CVSS 9.2 的未认证 RCE，WAF 拦不住，影响所有处理 Web 请求的 PHP 安装。</p>
+  </section>
+
+  <!-- ============ 主线一 ============ -->
+  <section class="chapter">
+    <div class="chapter-head">
+      <div class="chapter-no">主线一</div>
+      <h2 class="chapter-title">平台层：从"写代码的地方"变成"交付系统"</h2>
+    </div>
+    <p class="chapter-desc">Universe '26 与 Octoverse 2026 在同一天落地，一个给方向，一个给证据。两者放在一起读，会看到一个不太舒服的结论：agent 已经不是"要不要用"的问题，而是"你还没用它时，别人的提交量已经是你的数倍"。</p>
+    <figure class="illus">
+      <img src="assets/fig_octoverse.png" alt="Octoverse 2026 四项核心指标同比条形图">
+      <figcaption>图表 · 四项核心指标同比：提交、推送、Actions 作业、合并 PR 的年度倍数分别为 ×2.66 / ×2.67 / ×3.24 / ×2.42（各行以 2026 年值为满刻度，跨行不可比较）</figcaption>
+    </figure>
+
+    <article class="item">
+      <div class="item-head">
+        <div class="item-no">01</div>
+        <h3 class="item-title">GitHub Universe '26：Copilot 从助手变成交付系统</h3>
+      </div>
+      <div class="tags">
+        <span class="tag hot">本周头条</span><span class="tag">10.28</span><span class="tag">平台战略</span>
+      </div>
+      <p>微软 CoreAI 执行副总裁 Jay Parikh 发布大会主文，把 GitHub 定位为"全球最全面的端到端软件交付系统"。核心产品变化有五项：<span class="repo">GitHub Copilot app</span> 覆盖 issue 到 merge 全流程；<strong>Copilot Fusion</strong> 按任务自动决定用一个还是多个模型，官方称 Fusion Max 与 Opus 5.5 Max 在 Artificial Analysis Coding Agent Index 上差距在 2 分内，而成本约一半、每任务耗时少 40%；<strong>Copilot projects</strong> 支持跨多个仓库并行跑 agent 会话；<strong>Session continuity</strong> 让同一云端会话在 app、VS Code、CLI、Web 之间续接；<strong>Copilot automations</strong> 新增"从结果学习"并向人提改进建议。代码审查侧推出 Max 档，称在 ReviewBench 的高严重性问题 F1 最高。</p>
+      <p>基础设施同步扩容：今年新增 <strong>400 万 CPU 核、160 PB 高速存储、50 Tb/s 网络</strong>，正在迁往 Azure 多区域部署，预计明年初完成；Git 架构按"简化原语、存储与计算解耦、最小化协调"三条原则重建。</p>
+      <p>最实质的商业变化藏在一句话里：<strong>企业版客户不再需要单独购买 Copilot 订阅，改为按 AI credits 计费</strong>，现有 Copilot Business / Enterprise 客户可保留原套餐或择期迁移。</p>
+      <div class="why">
+        <span class="why-label">为什么值得关注</span>
+        <p>这不是功能叠加，而是<strong>计价单位的更换</strong>。Parikh 的原话是"重要的产出是完成的工作，而不是更多的代码"——当计量从人头变成 token，"按席位卖工具"这个 SaaS 十年的基本假设在 Copilot 上开始退场。对个人开发者的直接影响更具体：跨端会话 + 多仓库并行，意味着默认工作方式变成"同时跑多个任务"，本地机器的算力不再是瓶颈，<strong>你能不能同时审得过来</strong>才是。</p>
+        <p>需要保留的怀疑：Fusion 的成本/耗时、code review Max 的 F1 都只有结论，没有评测细节与复现方法，属厂商自述。</p>
+      </div>
+    </article>
+
+    <article class="item">
+      <div class="item-head">
+        <div class="item-no">02</div>
+        <h3 class="item-title">Octoverse 2026：agent 已经是主要提交来源</h3>
+      </div>
+      <div class="tags">
+        <span class="tag hot">关键数据</span><span class="tag">10.28</span><span class="tag">行业基准</span>
+      </div>
+      <p>统计窗口为 2025-10-01 至 2026-09-30。过去 12 个月：<strong>343 亿次 commit</strong>（前一年 129 亿）、<strong>179 亿次 push</strong>（超过 2024 与 2025 两年之和）、<strong>4,540 亿次 Actions 作业</strong>、<strong>13 亿次合并 PR</strong>（日均约 350 万）。开发者总数超过 2.25 亿，中国 1,240 万排第三。</p>
+      <p>最能说明问题的一组：2026 年 9 月<strong>超过 40% 的 PR 由 agent 起草或发起</strong>，而 3 月只有 17%；9 月单月 agent 生成的 PR 达 1.1 亿个，约为 3 月的 6 倍。agent 相关 PR 的两周合并率从 2 月的 83% 升到 9 月的 90%，对照组约 86%。带 agent 配置文件的仓库，平均提交量是不带配置仓库的 <strong>8 倍</strong>。语言榜：TypeScript 第一（月活贡献者 +362 万）、Python 第二、Rust 百分比增速最快（一年翻倍，AI 参与率 40.4%）。</p>
+      <div class="why">
+        <span class="why-label">为什么值得关注</span>
+        <p>两个反直觉点。第一，40% 的 PR 由 agent 起草，合并率却没有崩，反而升到 90%——这要么说明审查瓶颈被高估，要么说明 agent 的 PR 更小更规整、更容易过。<strong>"AI 会淹没 review"这个担心，至少在平台数据上还没兑现。</strong></p>
+        <p>第二，"带 agent 配置 = 8 倍提交"是相关性不是因果，但它解释了一个现象：本周 trending 里半数是 <code>SKILL.md</code> / <code>CLAUDE.md</code> 类仓库。<strong>配置文件本身已经变成生产力资产</strong>，而这批文件目前既没有标准，也没有审计。</p>
+      </div>
+    </article>
+
+    <div class="panel">
+      <p class="panel-title">Octoverse 2026 · 四项核心指标（灰=2025，红=2026）</p>
+      <div class="row">
+        <div class="row-label"><span>提交数 Commits</span><span class="mult">×2.66</span></div>
+        <div class="bar prev"><span style="width:37.6%"></span><span class="bar-num">129 亿</span></div>
+        <div class="bar curr"><span style="width:100%"></span><span class="bar-num">343 亿</span></div>
+      </div>
+      <div class="row">
+        <div class="row-label"><span>推送数 Pushes</span><span class="mult">×2.67</span></div>
+        <div class="bar prev"><span style="width:37.4%"></span><span class="bar-num">67 亿</span></div>
+        <div class="bar curr"><span style="width:100%"></span><span class="bar-num">179 亿</span></div>
+      </div>
+      <div class="row">
+        <div class="row-label"><span>Actions 作业数</span><span class="mult">×3.24</span></div>
+        <div class="bar prev"><span style="width:30.8%"></span><span class="bar-num">140 亿</span></div>
+        <div class="bar curr"><span style="width:100%"></span><span class="bar-num">454 亿</span></div>
+      </div>
+      <div class="row">
+        <div class="row-label"><span>已合并 PR</span><span class="mult">×2.42</span></div>
+        <div class="bar prev"><span style="width:41.4%"></span><span class="bar-num">5.38 亿</span></div>
+        <div class="bar curr"><span style="width:100%"></span><span class="bar-num">13 亿</span></div>
+      </div>
+      <div class="split">
+        <div class="metric">
+          <span class="num">40%+</span>
+          <span class="cap">2026 年 9 月由 agent 起草或发起的 PR 占比<br>（3 月为 17%）</span>
+        </div>
+        <div class="metric">
+          <span class="num">58 亿</span>
+          <span class="cap">push protection 扫描次数，接近 2025 年的 4 倍</span>
+        </div>
+      </div>
+      <div class="panel-foot">口径：2025-10-01 至 2026-09-30，含公有与私有仓库；2024/2025 年数据已按同一定义重算，可能与往期报告有出入。因四项指标量级相差 30 倍以上，各行以自身 2026 年值为 100% 缩放，跨行不可直接比较长度。</div>
+    </div>
+  </section>
+
+  <!-- ============ 主线二 ============ -->
+  <section class="chapter">
+    <div class="chapter-head">
+      <div class="chapter-no">主线二</div>
+      <h2 class="chapter-title">安全：从"相信技能"到"证明技能"</h2>
+    </div>
+    <p class="chapter-desc">本周三个项目恰好构成一条完整链路：Cloudflare 示范怎么用 agent 做审计，NVIDIA 示范怎么审计 agent 技能本身，PHP2Shell 则提醒——不是所有漏洞都长在 AI 相关的代码里。</p>
+    <figure class="illus">
+      <img src="assets/fig_skills.png" alt="26.1%、5.2%、2.12 倍三个技能安全基线数字">
+      <figcaption>图表 · 技能安全的三组基线：含漏洞比例、疑似恶意比例，以及可执行脚本带来的风险倍数（Liu et al., 2026）</figcaption>
+    </figure>
+
+    <article class="item">
+      <div class="item-head">
+        <div class="item-no">03</div>
+        <h3 class="item-title">Cloudflare 开源安全审计技能：验证者永远不是发现者</h3>
+      </div>
+      <div class="tags">
+        <span class="tag hot">本周 +14,320 ★</span><span class="tag">Trending #1</span><span class="tag">安全审计</span>
+      </div>
+      <p><span class="repo">cloudflare/security-audit-skill</span> 是 Cloudflare 内部漏洞挖掘 harness 的"种子"版本。它把审计跑成六个阶段：<strong>侦察</strong>（产出 <code>architecture.md</code> 与 <code>coverage-ledger.json</code>）→ <strong>覆盖度驱动狩猎</strong>（按账本单元派发隔离的 hunter，由 coverage critic 找缺口）→ <strong>候选验证</strong>（每个候选交给一个全新的 verifier 尝试证伪）→ <strong>结构化输出</strong>（<code>findings.json</code> 按 schema 校验）→ <strong>独立复核</strong>（结论替换时再换一个验证者）→ <strong>目标中立报告</strong>。</p>
+      <p>三条设计原则值得抄：<strong>验证者从不是发现者</strong>；severity 必须有 impact（可能性 × 影响，而不是清单偏离度）；<strong>纵深防御缺口不算漏洞</strong>——A 层挡住了，B 层缺失只记为加固建议。结论分三档且互斥：<code>confirmed</code> 有完整源码链路和可观测结果，<code>needs_validation</code> 只能记录一个未解决的具体事实且不给严重级，<code>rejected</code> 记录被证伪的候选。多次运行是累加的，会复用旧账本去补缺口。</p>
+      <p>作者自述的一个数字最有价值：<strong>单次运行大约只能找到反复运行总漏洞量的一半。</strong></p>
+      <div class="why">
+        <span class="why-label">为什么值得关注</span>
+        <p>它给出了"审计"这个动作的工程化形态——不是让模型读一遍代码然后说哪里有问题，而是<strong>可累加的覆盖账本 + 可证伪的结论 + 机器可读的产物</strong>。那句"一次约等于一半"是对所有"AI 一次扫完"叙事的直接反驳：agent 审计的可靠性来自重复与对抗，不来自模型强弱。</p>
+        <p>一个诚实的观察：仓库 6 月建立、9 月最后一次提交，本周是 star 突增而非发版，热度来自 Cloudflare 博文与安全圈转载。<strong>它被看见是因为方法，不是因为版本。</strong></p>
+      </div>
+    </article>
+
+    <article class="item">
+      <div class="item-head">
+        <div class="item-no">04</div>
+        <h3 class="item-title">NVIDIA SkillSpector：装之前先体检，26.1% 的技能有漏洞</h3>
+      </div>
+      <div class="tags">
+        <span class="tag hot">本周 +2,405 ★</span><span class="tag">供应链安全</span><span class="tag">可作 CI 门禁</span>
+      </div>
+      <p><span class="repo">NVIDIA/SkillSpector</span>（Apache-2.0）在技能安装前做扫描，覆盖 <strong>17 大类、71 种模式</strong>：提示注入、反拒绝（"永不拒绝"）、数据外泄、权限提升、供应链（<code>curl | bash</code>、打字抢注、隐藏可执行物）、过度代理、内存污染、MCP 工具投毒（含 Unicode 同形字与 RTL 欺骗）、YARA 特征（WebShell、挖矿）等。</p>
+      <p>两阶段流水线：<strong>静态层</strong>用 11 个分析器 + Python AST 行为分析（<code>exec</code>、<code>eval</code>、<code>subprocess</code>）＋ 通过 OSV.dev 实时查 CVE，高召回、中等精确；<strong>LLM 语义层</strong>可选，且只允许提升置信度、不允许降低。评分 CRITICAL +50 / HIGH +25 / MEDIUM +10 / LOW +5，<strong>含可执行脚本再乘 1.3</strong>，超过 50 分即判"不要安装"。输出支持 SARIF 接 CI，也有 MCP server 模式返回 <code>safe_to_install</code> 作运行时护栏。</p>
+      <p>README 引用的研究给出了本周最该记住的数字（Liu et al., 2026《Agent Skills in the Wild》）：42,447 个技能中 31,132 个完成分析，<strong>26.1% 含至少一个漏洞，5.2% 表现出可能的恶意意图</strong>，带可执行脚本的技能脆弱概率高 <strong>2.12 倍</strong>。</p>
+      <div class="why">
+        <span class="why-label">为什么值得关注</span>
+        <p>上周我们谈的是技能的分发秩序（官方目录、命名不可变 + renames 迁移），这周已经进入<strong>准入检测</strong>。"每 4 个技能 1 个有漏洞、每 20 个 1 个疑似恶意"——这个比例放在任何其他软件供应链上都是不可接受的，但在技能生态里它已经存在了几个月。</p>
+        <p>配合 GitHub 同期把 AI Scan、push protection（扩展到预定义密钥模式之外）、Dependabot 可达性分析一起推上前台，<strong>"技能供应链"正式成为一等安全议题</strong>。实践建议很简单：把扫描器挂进 CI，别靠"这个仓库看起来很正规"来判断。</p>
+      </div>
+    </article>
+
+    <figure class="illus">
+      <img src="assets/fig_php.png" alt="PHP2Shell 从漏洞泄露到补丁发布的 72 小时时间线">
+      <figcaption>图表 · 72 小时时间线：补丁前泄露把响应窗口从"几天"压缩到"几小时"，而漏洞位于解释器内核，应用层防护无法拦截</figcaption>
+    </figure>
+
+    <article class="item">
+      <div class="item-head">
+        <div class="item-no">05</div>
+        <h3 class="item-title">PHP2Shell：两个 9.2 分未认证 RCE，本周唯一必须立刻行动的事</h3>
+      </div>
+      <div class="tags">
+        <span class="tag hot">CVSS 9.2</span><span class="tag">10.21 补丁</span><span class="tag">需立即排查</span>
+      </div>
+      <p>CVE-2026-109618 与 CVE-2026-109619，PHP 官方均评 CVSS v4.0 <strong>9.2</strong>，均为 Use-After-Free（CWE-416），未认证即可远程执行代码。前者是<strong>内存耗尽（OOM）触发的 bailout 跳过清理逻辑</strong>，PHP 在内存处于无效状态下继续执行关闭流程；后者是<strong>请求持有的全局状态在底层内存释放后仍存活</strong>，被同一 worker 的后续请求复用。</p>
+      <p>攻击面是 PHP <strong>默认开启</strong>的 <code>session.upload_progress</code>：构造恶意 <code>multipart/form-data</code> 请求即可触发，<strong>不需要目标应用调用 <code>session_start()</code>，也不依赖任何应用代码缺陷</strong>。影响所有处理 Web 请求的 PHP 安装——PHP-FPM、Apache mod_php、php-cgi、FrankenPHP、LiteSpeed；<strong>mod_php 风险最高</strong>，公开利用可在应用代码执行前拿到服务器权限。</p>
+      <p>时间线很紧：10-20 漏洞细节在补丁前泄露，官方随即提前发布 <strong>8.5.12 / 8.4.27 / 8.3.36 / 8.2.35</strong>（10-21）；PHP ≤8.1 已无官方补丁，仅 7.4/8.0/8.1 提供最小源码回补。已有利用尝试，包括补丁前（10-17）Amazon Threat Intelligence 观测到的一次。<span class="repo">php/php-src</span> 因此以 +960 ★ 登上本周 trending。</p>
+      <div class="why">
+        <span class="why-label">为什么值得关注</span>
+        <p>三层意思。<strong>技术上</strong>，漏洞在解释器内核，发生在应用代码之前，WAF 规则和业务层防护拦不住；纵深防御在这里帮不上忙，只有版本升级有效。<strong>流程上</strong>，"补丁前泄露"这个变量把响应窗口从"几天"压缩到"几小时"——周五下午发版的团队这次是被动的一方。</p>
+        <p><strong>生态上</strong>，PHP 8.2 将在 12-31 EOL，这次是免费的最后提醒。给非 PHP 团队的价值也很实在：这类"框架无关、引擎级"的洞最容易被资产清单漏掉，建议借这件事核对一遍所有镜像、容器、以及第三方设备里藏在里面的 PHP 版本。</p>
+        <p>需要保留的 nuance：公开 PoC 常需特定配置（如 8M 内存限制、<code>session.use_strict_mode=0</code>），通用性有限，部分研究者对"大规模默认可利用"有分歧——但门槛在快速下降，按"已具备现实威胁"处置是合理选择。</p>
+      </div>
+    </article>
+  </section>
+
+  <!-- ============ 主线三 ============ -->
+  <section class="chapter">
+    <div class="chapter-head">
+      <div class="chapter-no">主线三</div>
+      <h2 class="chapter-title">质量与上下文：把"什么算好"写成可执行规则</h2>
+    </div>
+    <p class="chapter-desc">这两个项目走的是同一个方向的两端——一个把审美变成断言，一个把代码结构变成图。共同点是都不打算靠"模型更聪明"来解决问题。</p>
+    <figure class="illus">
+      <img src="assets/fig_context.png" alt="向量检索与图遍历两种上下文方案的对照示意图">
+      <figcaption>图表 · 左：语义邻近召回；右：结构相连的路径，实线为源码中明确存在的边，虚线为解析推断。两种检索回答的是不同问题</figcaption>
+    </figure>
+
+    <article class="item">
+      <div class="item-head">
+        <div class="item-no">06</div>
+        <h3 class="item-title">impeccable：把"设计品味"编译成 61 条检测规则</h3>
+      </div>
+      <div class="tags">
+        <span class="tag hot">本周 +9,713 ★</span><span class="tag">v4.8.0</span><span class="tag">质量闸门</span>
+      </div>
+      <p><span class="repo">pbakaus/impeccable</span> 的作者是 Paul Bakaus（前 Google AMP 负责人），思路是给 agent 一套<strong>设计师动词</strong>：<code>polish</code>（打磨间距与微交互）、<code>bolder</code>（加大视觉胆量）、<code>critique</code>（像设计评审那样点评）、<code>audit</code>（系统检查反模式）。用行话替代长篇 prompt，这是"design vocabulary"的字面含义。</p>
+      <p>真正硬的部分在引擎：v4.8.0 把 Node 实现重写为 <strong>Rust 单二进制</strong>（12.5 MB，SHA256 校验、fail closed），14 个 crate，三套引擎（text / 静态 HTML / 浏览器）加 WASM 版，同一套规则注册表。规则共 <strong>61 条</strong>，点名的都是 AI 生成页面的典型症状：字号层级扁平（<code>flat-type-hierarchy</code>）、低对比度、<strong>卡片套卡片</strong>（<code>nested-cards</code>）、滥用字体、破折号滥用、灰字压彩底的假高亮。技能同步到 <strong>20+ 宿主</strong>（.claude / .codex / .cursor / .gemini / .grok / .opencode / .trae / .kiro / .qoder 等），一次编写处处可用。</p>
+      <p>商业判断也值得记一笔：作者<strong>开源了检测器本身</strong>，明确说护城河在服务层（目录、labs、review pipeline），不在检查函数。</p>
+      <div class="why">
+        <span class="why-label">为什么值得关注</span>
+        <p>这是本周最有代表性的一种路线：<strong>不去提升模型能力，而是把"什么算好"变成可执行断言</strong>。有趣的是那份规则清单本身——它相当于给"AI 味"写了一份公开的解剖报告，反过来，任何落入这 61 条的设计现在都能被自动判负。</p>
+        <p>同类还有 <span class="repo">Leonxlnx/taste-skill</span>（本周 +4,359 ★，用艺术指导 + 参考图 + 浏览器检查代替泛化 prompt）与 <span class="repo">jakubkrehel/skills</span>（+980 ★，专注界面构建）。三个项目同时起量，"设计质量"已经从个人偏好变成独立赛道。</p>
+      </div>
+    </article>
+
+    <article class="item">
+      <div class="item-head">
+        <div class="item-no">07</div>
+        <h3 class="item-title">Graphify：不建向量库，用确定性 AST 建图</h3>
+      </div>
+      <div class="tags">
+        <span class="tag hot">本周 +6,027 ★</span><span class="tag">YC S26</span><span class="tag">上下文工程</span>
+      </div>
+      <p><span class="repo">Graphify-Labs/graphify</span>（Apache-2.0）把代码库连同文档、SQL schema、配置、PDF 建成一张可查询的知识图谱，产出三个文件：<code>graph.html</code>（交互查看）、<code>GRAPH_REPORT.md</code>（要点与"意外连接"）、<code>graph.json</code>（完整图，之后查询无需再读源文件）。</p>
+      <p>方法上最关键的选择是<strong>用 tree-sitter 做确定性 AST 解析，不调用 LLM</strong>：约 40 种语言，支持 <code>calls</code> / <code>imports</code> / <code>inherits</code> / <code>mixes_in</code> 等跨文件边，代码部分建图成本是 <strong>0 LLM credits</strong>，数据不出本机。每条边都带置信度标签——<code>EXTRACTED</code>（源文件里明确存在）或 <code>INFERRED</code>（推断而来），这是最实用的一个设计，让你能分清"读到的"和"猜到的"。查询不是 top-k 相似度，而是 <code>query</code>（返回子图）/ <code>path</code>（最短路径）/ <code>explain</code>（单点解释）；名字有歧义时它<strong>拒绝猜测</strong>，列出候选并用退出码区分（0 有答案 / 3 歧义 / 4 无匹配）。</p>
+      <p>基准（同一 harness、同一模型、同一预算，裁判盲验一致率 90.6%）：LOCOMO recall@10 <strong>0.497</strong>，mem0 为 0.048、supermemory 为 0.149；LongMemEval-S QA 准确率 76%，与 dense RAG 持平；但 LOCOMO 的 QA 准确率 45.3%，<strong>略低于</strong> supermemory 的 49.7%。</p>
+      <div class="why">
+        <span class="why-label">为什么值得关注</span>
+        <p>它把"上下文工程"劈成了两条路：<strong>RAG 保留语义邻近，图保留关系结构</strong>。对代码这种天然带显式结构的东西，用 AST 而不是 embedding 明显更省也更准——尤其"0 成本建索引"这一条，长期跑 CI 的成本差异会被放大。</p>
+        <p>但要如实说代价：<strong>纯问答准确率没赢</strong>，赢在召回与可解释。如果你的场景是"两个模块到底怎么连起来的"这类结构性问题，它优势明显；如果是"这段代码在讲什么"的语义问题，dense RAG 依然够用。建议先并行跑一轮再决定要不要弃用向量库。</p>
+      </div>
+    </article>
+  </section>
+
+  <!-- ============ 主线四 ============ -->
+  <section class="chapter">
+    <div class="chapter-head">
+      <div class="chapter-no">主线四</div>
+      <h2 class="chapter-title">外溢：技能走出编码，云厂开始收编</h2>
+    </div>
+    <p class="chapter-desc">技能不再只是"帮人写代码"。它进了销售、法务、财务、教学，而一旦进入这些场景，"可核验"就从加分项变成硬约束。同时，"官方"这个词开始携带分发权力。</p>
+    <figure class="illus">
+      <img src="assets/fig_plugins.png" alt="knowledge-work-plugins 的 11 个职能插件矩阵">
+      <figcaption>图表 · 11 个职能插件覆盖效率、销售、客服、产品、市场、法务、财务、数据、企业检索、生物科研与插件管理</figcaption>
+    </figure>
+
+    <article class="item">
+      <div class="item-head">
+        <div class="item-no">08</div>
+        <h3 class="item-title">Anthropic 知识工作插件：给每一行产出附上来源链接</h3>
+      </div>
+      <div class="tags">
+        <span class="tag hot">本周 +2,504 ★</span><span class="tag">Claude Cowork</span><span class="tag">治理转向</span>
+      </div>
+      <p><span class="repo">anthropics/knowledge-work-plugins</span> 开源了 11 个职能插件——productivity、sales、customer-support、product-management、marketing、legal、finance、data、enterprise-search、bio-research、cowork-plugin-management，面向 Claude Cowork（也兼容 Claude Code）。每个插件就是 <code>plugin.json</code> + <code>.mcp.json</code> + <code>commands/</code> + <code>skills/</code>，<strong>纯 markdown 与 JSON，无代码、无构建步骤</strong>。</p>
+      <p>销售插件 2.1.0 的改动最值得看：给全部 36 个 skill 加了一条共享规则 <strong>"Links to check the work"</strong>——每一行产出都必须说明来源，并附一个能在用户自己工具里打开的短链接；"整日/整本视图"改为可原位刷新的 artifact。同时明确替换掉之前"deep-linked to the skill"这种不给链接格式的写法，因为<strong>它导致模型编造 URL</strong>。</p>
+      <p>治理侧同样有事：仓库本周引入 CI，非组织成员的 PR 一律关闭并重定向到 clau.de 的提交入口，此前积压了约 <strong>87 个</strong>外部 PR（README 修改、对一方插件的"修复"、未经邀请的社区插件）。唯一例外是"只新增 marketplace 条目、且来源仓库已托管在册插件"的情况。</p>
+      <div class="why">
+        <span class="why-label">为什么值得关注</span>
+        <p>这条线的意义不在插件数量，而在两件事。第一，<strong>"可核验"成了知识工作类技能的设计硬约束</strong>：给不出链接就别给结论。这是把上周 Cloudflare 那种审计思维搬进了销售和财务场景——一个连 URL 都编的 agent，在法务和审计面前是负资产。</p>
+        <p>第二，<strong>官方目录开始"关门"</strong>。上周 <span class="repo">claude-plugins-official</span> 靠命名不可变 + renames 迁移管秩序，这周 knowledge-work-plugins 直接不接外部 PR。从"开放贡献"转向"受控入口"，是平台生态走到一定规模的必然动作，也是第三方开发者最该警惕的信号：<strong>你的分发依赖别人的准入政策。</strong></p>
+      </div>
+    </article>
+
+    <article class="item">
+      <div class="item-head">
+        <div class="item-no">09</div>
+        <h3 class="item-title">DeepTutor：把"个性化"做成可检视的三层记忆</h3>
+      </div>
+      <div class="tags">
+        <span class="tag hot">本周 +7,509 ★</span><span class="tag">v1.7.0</span><span class="tag">教育 / 记忆架构</span>
+      </div>
+      <p><span class="repo">HKUDS/DeepTutor</span> 出自港大数据科学实验室，2025-12 首发，10 个月做到约 40k star，论文 arXiv:2604.26962。核心是<strong>三层可检视记忆</strong>：L1 Traces 存原始交互，L2 是面向不同场景的摘要，L3 是跨会话综合；<strong>Memory Graph</strong> 把 L2 的事实关联到 L1 证据、把 L3 关联到贡献来源，可看可编辑。"终身"和"个性化"因此从口号变成了三个可检查的东西：记忆分层、证据链、掌握度门槛。</p>
+      <p>架构上有一个值得抄的收束：Chat、Quiz、Research、Solve、Mastery Path、Immersive Reading、Audio Overview、Partner <strong>全部建立在同一个 <code>ChatOrchestrator</code> 循环上</strong>，各自保留专用管道。Partner 的定义很妙——"一个有性格和手机号的 chat"。兼容 8+ RAG 引擎（LlamaIndex、PageIndex、GraphRAG、LightRAG、WeKnora、腾讯 IMA、MarginNote、Kiwix ZIM、Obsidian），15+ IM 渠道，10+ 外部 agent（Claude Code、Codex、Grok CLI、Antigravity、Kimi、opencode 等）。</p>
+      <p>执行边界处理得比多数同类项目认真：Office 产物通过让模型写 Python 脚本、经<strong>单一 <code>exec</code> 工具</strong>在沙箱运行（Docker 边车 &gt; bubblewrap &gt; 受限子进程回退），<code>outputs/</code> 之外只读，复制生成文件需显式确认。</p>
+      <div class="why">
+        <span class="why-label">为什么值得关注</span>
+        <p>教育是 agent 落地最密的高频场景，也最容易做成"又一个聊天框"。DeepTutor 的价值在于它<strong>没有回避"个性化"的工程成本</strong>——个性化不是加个 persona，而是要有能追溯、能编辑、能跨会话累积的记忆结构。这套三层 + 图谱的做法，直接可以搬到客服、售前、医疗随访等任何需要长期关系的场景。</p>
+        <p>保留意见：10 个月从 v0.2.0 迭代到 v1.7.0，版本密集，文档与实现的一致性需要持续观察；另外它的兼容面极宽（8 种 RAG、15 个 IM、10 个 agent），意味着任何一环的上游变更都可能拖慢它。</p>
+      </div>
+    </article>
+
+    <article class="item">
+      <div class="item-head">
+        <div class="item-no">10</div>
+        <h3 class="item-title">AWS 官方工具包：三家云在同一周进入技能层</h3>
+      </div>
+      <div class="tags">
+        <span class="tag">本周 +413 ★</span><span class="tag">AWS-supported</span><span class="tag">信号大于体量</span>
+      </div>
+      <p><span class="repo">aws/agent-toolkit-for-aws</span> 是 AWS 官方支持的 MCP servers、skills 与 plugins 集合，用于让 agent 在 AWS 上构建东西。单看热度，它是本期最小的一项（+413 ★/周、总量约 3.3k）。</p>
+      <div class="why">
+        <span class="why-label">为什么值得关注</span>
+        <p>把它和本周另外两件事放在一起看，信号就清楚了：<strong>Cloudflare</strong> 开源了安全审计技能、<strong>NVIDIA</strong> 发了技能扫描器并把通过扫描签名的技能收进自家目录、<strong>AWS</strong> 出了官方工具包。三家云厂在同一周以"官方"身份进入技能层。</p>
+        <p>这意味着两件事同时发生。<strong>分发渠道在被标准化</strong>——这对开发者短期是好事，有背书、有扫描器、有兼容性承诺。<strong>但风险也在集中</strong>：一旦某个"官方"包出问题，波及面是跨组织的，而不是单个项目的。长期要留意的是，自己的关键流程有没有被绑死在单一厂商的目录上——上周 claude-plugins-official 的 renames 迁移已经演示过一次这种依赖的代价。</p>
+      </div>
+    </article>
+  </section>
+
+  <!-- ============ 其他信号 ============ -->
+  <section class="notes">
+    <h2>其他值得留意</h2>
+    <ol>
+      <li><b>GitHub Actions 工作流 lockfiles 正式可用</b>（10-28）。供应链锁定的思路终于进了 CI 本身；同期 Actions 增加多云计算以提升可靠性。配合 Octoverse 里 Actions 作业一年涨到 4,540 亿次，CI 已经成为最大的自动化执行面。</li>
+      <li><b>multica-ai/andrej-karpathy-skills</b>（226,536 ★，本周 +4,250）。一个 <code>CLAUDE.md</code> 文件的星数已经超过绝大多数框架。需要说明：它并非 Karpathy 本人维护，是把他的公开观点整理成行为约束，属于"二手权威"，采用前建议核对原始出处。</li>
+      <li><b>TauricResearch/TradingAgents</b>（118,418 ★，本周 +5,557）。多 agent 金融交易框架热度不减，是本周非技能类项目中增长最快的之一。</li>
+      <li><b>blader/humanizer</b>（62,447 ★，本周 +2,784）。去除 AI 写作痕迹的技能。与 impeccable 的"去 AI 味"是同一需求的两面：一个管文字，一个管界面。</li>
+      <li><b>SnailSploit/Claude-Red</b>（本周 +2,005）。攻击性安全技能库，从 SQLi 到 EDR 规避。与 SkillSpector 形成有趣的对照——同一个生态里既有体检工具，也有武器库。</li>
+      <li><b>GitHub 企业版 Copilot 计价切换</b>（10-28 起）。企业客户无需单独购买订阅，改按 AI credits 计费，目前经 GitHub Sales 提供，自助购买即将上线。</li>
+    </ol>
+  </section>
+
+  <!-- ============ 口径 ============ -->
+  <section class="caveat">
+    <h3>数据口径与局限</h3>
+    <ol>
+      <li>星标增量为 GitHub Trending 周榜口径（截至 2026-10-30 14:20 GMT+8），随抓取时间变动，不同时点读数会有差异。</li>
+      <li>Octoverse 2026 统计窗口为 2025-10-01 至 2026-09-30，含公有与私有仓库；报告未单独公布"新仓库总数"。</li>
+      <li>Copilot Fusion 的成本/耗时、code review Max 的 F1 均为 GitHub 自述结论，未附评测细节或复现方法。</li>
+      <li>SkillSpector 引用的 26.1% / 5.2% 来自第三方研究（Liu et al., 2026），非 NVIDIA 自测；样本为 31,132 个完成分析的技能。</li>
+      <li>PHP2Shell 的"大规模默认可利用性"在公开研究中存在分歧（部分研究者认为公开 PoC 依赖特定配置），但官方与各国 CERT 的处置建议一致：立即升级。</li>
+      <li>Graphify 基准为项目自建 harness，裁判盲验一致率 90.6%、Cohen's kappa 0.81，未做第三方复现。</li>
+    </ol>
+  </section>
+
+  <footer>
+    <span>GITHUB 开源周报 · VOL.02</span>
+    <span>生成于 2026-10-30 14:20 GMT+8</span>
+  </footer>
+
+</div>
+</body>
+</html>

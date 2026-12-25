@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GitHub 重要动态周报 · 2026-10-23</title>
+<style>
+  :root{
+    --paper:#FBF9F4;
+    --paper-2:#F4F0E7;
+    --ink:#16181C;
+    --muted:#5F6470;
+    --line:#E2DCCE;
+    --indigo:#34307C;
+    --indigo-soft:#EDEBF7;
+    --teal:#0E8F86;
+    --teal-soft:#E6F2F0;
+    --amber:#B0700A;
+    --amber-soft:#FAF0DC;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:16.5px;
+    line-height:1.85;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+  .serif{font-family:Georgia,"Songti SC","Noto Serif SC","Source Han Serif SC","SimSun",serif;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    max-width:1240px;
+    margin:0 auto;
+    height:640px;
+    background:url("assets/cover.png") right center / cover no-repeat;
+    border-bottom:1px solid var(--line);
+    overflow:hidden;
+  }
+  .hero::after{
+    content:"";
+    position:absolute;inset:0;
+    background:linear-gradient(100deg,rgba(251,249,244,.97) 0%,rgba(251,249,244,.94) 38%,rgba(251,249,244,.45) 58%,rgba(251,249,244,0) 76%);
+  }
+  .hero-inner{
+    position:relative;z-index:2;
+    max-width:600px;
+    padding:0 0 0 64px;
+    top:50%;transform:translateY(-50%);
+  }
+  .kicker{
+    font-size:11.5px;letter-spacing:.24em;text-transform:uppercase;
+    color:var(--amber);font-weight:700;margin-bottom:26px;
+  }
+  .kicker span{color:var(--muted);font-weight:500;letter-spacing:.16em;}
+  .hero h1{
+    font-size:74px;line-height:1.06;letter-spacing:-.02em;font-weight:400;
+    margin-bottom:22px;
+  }
+  .hero h1 em{
+    font-style:normal;display:block;
+    color:var(--indigo);
+  }
+  .hero .sub{
+    font-size:16px;line-height:1.75;color:var(--muted);max-width:440px;
+    padding-top:20px;border-top:1px solid var(--line);
+  }
+  .hero .meta{
+    margin-top:26px;font-size:12.5px;color:var(--muted);
+    letter-spacing:.04em;
+    display:flex;gap:14px;align-items:center;flex-wrap:wrap;
+  }
+  .hero .meta b{color:var(--ink);font-weight:600;}
+  .dot{width:3px;height:3px;border-radius:50%;background:var(--line);}
+
+  /* ---------- LAYOUT ---------- */
+  .page{max-width:1240px;margin:0 auto;padding:0 64px;}
+  .section-head{
+    display:flex;align-items:baseline;gap:18px;
+    padding:78px 0 34px;border-bottom:2px solid var(--ink);
+  }
+  .section-head .no{
+    font-size:12px;letter-spacing:.2em;color:var(--amber);font-weight:700;
+  }
+  .section-head h2{font-size:30px;font-weight:400;letter-spacing:-.01em;line-height:1.3;}
+  .section-head .en{
+    margin-left:auto;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);
+  }
+
+  /* ---------- LEDE ---------- */
+  .lede{padding:48px 0 10px;}
+  .lede .big{
+    font-size:27px;line-height:1.62;letter-spacing:-.01em;font-weight:400;
+    max-width:860px;
+  }
+  .lede .big b{background:linear-gradient(transparent 62%,var(--amber-soft) 62%);font-weight:600;}
+  .lede-grid{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:1px;
+    background:var(--line);border:1px solid var(--line);
+    margin-top:44px;
+  }
+  .lede-cell{background:var(--paper);padding:26px 24px 28px;}
+  .lede-cell .n{
+    font-size:11px;letter-spacing:.18em;color:var(--teal);font-weight:700;margin-bottom:14px;
+  }
+  .lede-cell h4{font-size:16.5px;font-weight:600;line-height:1.6;margin-bottom:10px;}
+  .lede-cell p{font-size:14px;line-height:1.8;color:var(--muted);}
+
+  /* ---------- ITEMS ---------- */
+  .item{
+    display:grid;grid-template-columns:88px 1fr;gap:0;
+    padding:52px 0 50px;border-bottom:1px solid var(--line);
+  }
+  .item:first-child{padding-top:44px;}
+  .item-no{
+    font-size:44px;line-height:1;font-weight:400;color:#E6DFCF;
+    -webkit-text-stroke:1px #CFC6B0;
+    padding-top:4px;
+  }
+  .item-head{margin-bottom:18px;}
+  .title-line{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;}
+  .item h3{
+    font-size:25px;font-weight:600;letter-spacing:-.01em;line-height:1.35;
+  }
+  .item h3 .org{color:var(--muted);font-weight:400;}
+  .stats{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:12px;color:var(--muted);letter-spacing:.02em;
+  }
+  .pill{
+    display:inline-block;padding:3px 9px;border-radius:100px;
+    font-size:11.5px;font-weight:600;letter-spacing:.02em;
+  }
+  .pill.up{background:var(--teal-soft);color:var(--teal);}
+  .pill.tag{background:var(--paper-2);color:var(--muted);font-weight:500;}
+  .link{
+    font-size:12px;color:var(--indigo);text-decoration:none;
+    border-bottom:1px solid rgba(52,48,124,.28);
+    display:inline-block;margin-top:2px;
+  }
+  .link:hover{border-bottom-color:var(--indigo);}
+
+  .item p{font-size:15.6px;line-height:1.9;color:#2A2D34;margin-bottom:16px;max-width:830px;}
+  .item p:last-child{margin-bottom:0;}
+  .item strong{font-weight:600;color:var(--ink);}
+  .item code, .trend code, .todo-card code{
+    font-family:"SF Mono",Consolas,Menlo,monospace;font-size:13.5px;
+    background:var(--paper-2);padding:1px 6px;border-radius:3px;
+    border:1px solid var(--line);color:var(--indigo);
+  }
+  ul.detail{list-style:none;margin:0 0 18px;max-width:830px;}
+  ul.detail li{
+    position:relative;padding-left:20px;margin-bottom:11px;
+    font-size:15.2px;line-height:1.85;color:#2A2D34;
+  }
+  ul.detail li::before{
+    content:"";position:absolute;left:0;top:11px;
+    width:7px;height:1.5px;background:var(--teal);
+  }
+  ul.detail li b{font-weight:600;}
+
+  .why{
+    margin-top:24px;padding:22px 26px;
+    background:var(--indigo-soft);
+    border-left:3px solid var(--indigo);
+    max-width:860px;
+  }
+  .why .label{
+    font-size:10.5px;letter-spacing:.2em;color:var(--indigo);font-weight:700;
+    margin-bottom:9px;
+  }
+  .why p{font-size:15.2px;line-height:1.85;color:#26233F;margin:0;}
+
+  figure{margin:26px 0 8px;max-width:860px;}
+  figure img{
+    width:100%;display:block;border:1px solid var(--line);background:#fff;
+  }
+  figcaption{
+    font-size:12px;color:var(--muted);margin-top:10px;letter-spacing:.02em;
+    display:flex;gap:10px;
+  }
+  figcaption b{color:var(--ink);font-weight:600;}
+
+  /* ---------- TRENDS ---------- */
+  .trend{
+    display:grid;grid-template-columns:56px 1fr;gap:0;
+    padding:34px 0;border-bottom:1px solid var(--line);
+  }
+  .trend .t-no{
+    font-size:12px;font-weight:700;color:var(--amber);letter-spacing:.1em;padding-top:7px;
+  }
+  .trend h4{font-size:19.5px;font-weight:600;margin-bottom:11px;letter-spacing:-.005em;}
+  .trend p{font-size:15.2px;line-height:1.88;color:#3A3D45;max-width:820px;}
+
+  /* ---------- TODO ---------- */
+  .todo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;padding:44px 0 20px;}
+  .todo-card{
+    border:1px solid var(--line);background:#fff;padding:26px 24px 28px;
+    position:relative;
+  }
+  .todo-card::before{
+    content:"";position:absolute;left:0;top:0;width:100%;height:3px;background:var(--amber);
+    opacity:.65;
+  }
+  .todo-card h5{font-size:15px;font-weight:600;margin-bottom:12px;line-height:1.6;}
+  .todo-card p{font-size:13.8px;line-height:1.85;color:var(--muted);}
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    margin-top:64px;border-top:2px solid var(--ink);
+    padding:34px 0 70px;
+    display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap;
+  }
+  footer .f-l{font-size:12.5px;color:var(--muted);line-height:2;}
+  footer .f-l b{color:var(--ink);font-weight:600;}
+  footer .f-r{
+    font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--line);
+    align-self:flex-end;font-weight:700;
+  }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:1080px){
+    .page{padding:0 36px;}
+    .hero{height:520px;}
+    .hero-inner{padding-left:36px;max-width:520px;}
+    .hero h1{font-size:54px;}
+    .lede-grid,.todo-grid{grid-template-columns:1fr;}
+    .item{grid-template-columns:56px 1fr;}
+    .item-no{font-size:32px;}
+  }
+  @media (max-width:720px){
+    body{font-size:16px;}
+    .page{padding:0 20px;}
+    .hero{height:440px;}
+    .hero-inner{padding-left:20px;max-width:88%;}
+    .hero h1{font-size:38px;}
+    .hero .sub{font-size:14px;}
+    .item{grid-template-columns:1fr;gap:6px;}
+    .item-no{font-size:24px;padding-top:0;}
+    .section-head h2{font-size:23px;}
+    .section-head .en{display:none;}
+    .lede .big{font-size:21px;}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="kicker">GitHub Weekly <span>／ 2026 第 43 周</span></div>
+    <h1 class="serif">Agent 生态<em>换赛道</em></h1>
+    <p class="sub">竞争重心从「谁的 Agent 更强」，转向「谁能管住一队 Agent」，以及「谁来定义分发秩序」。本周 10 条项目与信号。</p>
+    <div class="meta">
+      <span><b>2026.10.17 — 10.23</b></span>
+      <span class="dot"></span>
+      <span>GitHub Trending · Weekly</span>
+      <span class="dot"></span>
+      <span>10 项</span>
+    </div>
+  </div>
+</header>
+
+<main class="page">
+
+  <!-- ============ LEDE ============ -->
+  <section class="lede">
+    <p class="big serif">本周榜单出现三个同时发生的变化，指向同一件事—— Agent 生态的竞争重心，正从<b>模型能力</b>转移到<b>分发秩序</b>与<b>编排能力</b>上。</p>
+
+    <div class="lede-grid">
+      <div class="lede-cell">
+        <div class="n">01 / 秩序</div>
+        <h4>三家平台方，同一周把插件变成一等公民</h4>
+        <p>Anthropic 上线官方插件目录，Cursor 发布插件规范，Google 让 Android 有了官方 skills 仓库与专属安装 CLI。</p>
+      </div>
+      <div class="lede-cell">
+        <div class="n">02 / 编排</div>
+        <h4>编排器成为独立品类</h4>
+        <p>orca 以「一条 prompt 分发到 5 个独立 worktree、比较后合并胜者」拿到 +9,401 星。</p>
+      </div>
+      <div class="lede-cell">
+        <div class="n">03 / 记忆</div>
+        <h4>从「单机单厂商」升级为「交接协议」</h4>
+        <p>ai-memory 用 git 存 Wiki、用 claim-once 协议做跨 agent 交接，解决换工具即失忆的问题。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ITEMS ============ -->
+  <div class="section-head">
+    <span class="no">PART 01</span>
+    <h2 class="serif">本周十个值得关注的项目</h2>
+    <span class="en">Selected Repositories</span>
+  </div>
+
+  <!-- 1 -->
+  <article class="item">
+    <div class="item-no serif">01</div>
+    <div>
+      <div class="item-head">
+        <div class="title-line">
+          <h3><span class="org">anthropics /</span> claude-plugins-official</h3>
+          <span class="stats"><span class="pill up">↑ 5,649</span> 43,942 ★ · Python</span>
+        </div>
+        <a class="link" href="https://github.com/anthropics/claude-plugins-official">github.com/anthropics/claude-plugins-official</a>
+      </div>
+
+      <p>Anthropic 官方托管并审核的 Claude Code 插件目录，分 <code>/plugins</code>（自研）与 <code>/external_plugins</code>（合作方与社区）两条线。目录本身几乎不写代码，写的是<strong>准入与演进规则</strong>——而规则里有两个值得抄的工程决策。</p>
+
+      <ul class="detail">
+        <li><b>插件名是不可变 slug。</b>一旦发布就不能改，否则老用户升级时报 <code>plugin-not-found</code>。要改展示名只能动 <code>displayName</code>；确实必须重命名时，得在 <code>marketplace.json</code> 顶层写 <code>renames</code> 映射，让加载器下次同步时把旧 slug 透明重写为新 slug。</li>
+        <li><b>支持 <code>strict: false</code> 的「技能包」插件。</b>源仓库只有 <code>SKILL.md</code> 而无 <code>plugin.json</code> 时，可直接在市场条目里用 <code>skills</code> 数组声明，还允许跨子目录挑子集（如 <code>["./libA/skill-1", "./libB/skill-2"]</code>），每个技能注册为 <code>&lt;plugin&gt;:&lt;skill&gt;</code>。</li>
+      </ul>
+
+      <div class="why">
+        <div class="label">为什么值得关注</div>
+        <p>这是插件从「个人 dotfiles 分享」变成「有命名空间、有迁移机制、有审核准入」的分发基础设施的标志性一步。名字不可变 + renames 迁移，是所有做插件市场的人都会在第一年踩到的坑。官方同时声明不控制插件内含的 MCP server 与代码、无法验证其行为——<strong>生态扩张与安全责任的边界被主动划清了</strong>。</p>
+      </div>
+    </div>
+  </article>
+
+  <!-- 2 -->
+  <article class="item">
+    <div class="item-no serif">02</div>
+    <div>
+      <div class="item-head">
+        <div class="title-line">
+          <h3><span class="org">cursor /</span> plugins　＋　<span class="org">android /</span> skills</h3>
+          <span class="stats"><span class="pill up">↑ 2,046</span> 13,648 ★　<span class="pill up">↑ 1,384</span> 9,273 ★</span>
+        </div>
+        <a class="link" href="https://github.com/cursor/plugins">github.com/cursor/plugins</a>
+      </div>
+
+      <p>Cursor 发布插件规范与官方插件集；Google 则开放 Android skills 仓库，提供专属 CLI（<code>android skills add --all</code>），也能以 plugin marketplace 形式接入 Claude Code（<code>/plugin marketplace add android/skills</code>）与 Codex。</p>
+
+      <p>Android 仓库的<strong>方法论比内容更值得看</strong>：官方明确只做「评测显示 LLM 表现不佳」的用例，不重复 LLM 已擅长的领域（如基础 Jetpack Compose 最佳实践）。给出的例子是 R8 分析、Wear Compose M3、edge-to-edge 这类有明确陷阱的任务。Apache-2.0 开源，但当前不接受公开贡献。</p>
+
+      <div class="why">
+        <div class="label">为什么值得关注</div>
+        <p>同一周内三家平台方各自把 skill/plugin 纳入官方交付物，说明「给 agent 喂官方知识」已经从社区自发行为变成 SDK 的一部分。更值得注意的是 Google 的取舍逻辑——<strong>用评测结果倒推文档该写什么</strong>，这比「把所有文档都转成 SKILL.md」高效得多，值得任何要产出内部技能库的团队借鉴。</p>
+      </div>
+    </div>
+  </article>
+
+  <!-- 3 -->
+  <article class="item">
+    <div class="item-no serif">03</div>
+    <div>
+      <div class="item-head">
+        <div class="title-line">
+          <h3><span class="org">stablyai /</span> orca</h3>
+          <span class="stats"><span class="pill up">↑ 9,401</span> 103,002 ★ · TypeScript · MIT</span>
+        </div>
+        <a class="link" href="https://github.com/stablyai/orca">github.com/stablyai/orca</a>
+      </div>
+
+      <p>桌面端多 Agent 编排器。Codex、Claude Code、OpenCode、Pi 可并排运行，每个 agent 在<strong>独立的 git worktree</strong> 里工作；一条 prompt 可扇出到五个 agent，跑完比较结果、合并胜者。三个实现细节值得单独提：</p>
+
+      <ul class="detail">
+        <li><b>终端</b>：Ghostty 级 WebGL 渲染、无限分屏，且 scrollback 能跨重启保留；</li>
+        <li><b>Design Mode</b>：在真实 Chromium 窗口里点选任意 UI 元素，把它的 HTML、CSS 加裁剪后的截图直接塞进 agent 的 prompt；</li>
+        <li><b>手机伴侣 App</b>：agent 完成后推送通知，可在手机上追加指令。配对用的 relay 也在同仓库 <code>cloud/</code> 下，独立 pnpm workspace。</li>
+      </ul>
+
+      <figure>
+        <img src="assets/ill-orca.png" alt="一条指令扇出为五条并行轨道，最终汇聚为单一结果">
+        <figcaption><b>并行编排</b>一条 prompt 扇出到多个隔离 worktree，比较后只合并胜者。</figcaption>
+      </figure>
+
+      <div class="why">
+        <div class="label">为什么值得关注</div>
+        <p>它把竞争单位从「哪个 agent 更强」换成「谁能同时管住一队 agent」。并行 worktree + 结果对比这个结构，本质上是把 agent 当成<strong>可并行试错的算力池</strong>而非对话对象——这是目前最接近「工程化使用 agent」的形态。移动端监工则承认了一个现实：长任务跑起来之后，人不会一直坐在桌前。</p>
+      </div>
+    </div>
+  </article>
+
+  <!-- 4 -->
+  <article class="item">
+    <div class="item-no serif">04</div>
+    <div>
+      <div class="item-head">
+        <div class="title-line">
+          <h3><span class="org">debpalash /</span> VoiceStudio</h3>
+          <span class="stats"><span class="pill up">↑ 13,581</span> 81,984 ★ · AGPL-3.0</span>
+        </div>
+        <a class="link" href="https://github.com/debpalash/VoiceStudio">github.com/debpalash/VoiceStudio</a>
+      </div>
+
+      <p>完全本地运行的 ElevenLabs 替代品，覆盖声音克隆、声音设计（用文字描述生成嗓音）、视频配音（时间对齐）、听写、转录、有声书，宣称支持 646 种语言。默认引擎为 k2-fsa/OmniVoice，本周涨幅位列全站第二。</p>
+
+      <ul class="detail">
+        <li><b>硬件面</b>：NVIDIA GPU 走 CUDA，Apple Silicon 走 MPS，<b>无独显也能纯 CPU 跑</b>（安装时拉约 5GB 的 CPU 版 PyTorch）；Windows on ARM 为实验性。</li>
+        <li><b>Agent 面</b>：提供本地 API 与 MCP server；也可 <code>npx skills add debpalash/VoiceStudio</code> 装技能，或直接让编码 agent 按 <code>docs/install/agent.md</code> 自行完成硬件检测、下载模型并跑一次测试生成。</li>
+        <li><b>迁移提示</b>：0.5.3 是最后一个 Tauri 版本，现全面转向 Electron，老用户需单独安装。</li>
+      </ul>
+
+      <figure>
+        <img src="assets/ill-voice.png" alt="音频波形从本地计算机流出">
+        <figcaption><b>本地化语音</b>推理留在本机，云端服务可选项而非必需项。</figcaption>
+      </figure>
+
+      <div class="why">
+        <div class="label">为什么值得关注</div>
+        <p>语音是最容易被「本地化 + 开源」吃掉的一类云 API，1.35 万星说明需求真实且紧迫。更有价值的是它的打包方式——<strong>把 MCP 和 skills 当成和 GUI 并列的一等接口</strong>，甚至为 agent 写了专门的安装指南。本地模型项目正按「agent 可自动安装、可自动调用」的标准重新设计交付形态。法务上需注意：AGPL-3.0 只覆盖应用，模型权重与音色授权是分开的。</p>
+      </div>
+    </div>
+  </article>
+
+  <!-- 5 -->
+  <article class="item">
+    <div class="item-no serif">05</div>
+    <div>
+      <div class="item-head">
+        <div class="title-line">
+          <h3><span class="org">anomalyco /</span> opencode</h3>
+          <span class="stats"><span class="pill up">↑ 6,750</span> 220,283 ★ · TypeScript</span>
+        </div>
+        <a class="link" href="https://github.com/anomalyco/opencode">github.com/anomalyco/opencode</a>
+      </div>
+
+      <p>开源编码 agent，以终端 UI 为主，另有桌面版（beta）。内置两个可 <code>Tab</code> 切换的 agent：<code>build</code>（默认，全权限）与 <code>plan</code>（只读，默认拒绝文件编辑、执行 bash 前需授权，适合探索陌生代码库）；另有 <code>@general</code> 子 agent 处理复杂检索与多步任务。</p>
+
+      <p>安装面铺得很宽：安装脚本、npm/bun/pnpm/yarn、Homebrew tap、pacman/AUR、mise、nix 全部支持。</p>
+
+      <div class="why">
+        <div class="label">为什么值得关注</div>
+        <p>22 万星意味着开源编码 agent 已经形成与商业 IDE 对峙的一极。对国内团队做内网落地，<code>plan</code> 与 <code>build</code> 的权限分层是最常被问到的那道题的现成答案——<strong>默认只读、显式授权写入</strong>，比事后审计更可靠。</p>
+      </div>
+    </div>
+  </article>
+
+  <!-- 6 -->
+  <article class="item">
+    <div class="item-no serif">06</div>
+    <div>
+      <div class="item-head">
+        <div class="title-line">
+          <h3><span class="org">HKUDS /</span> CLI-Anything</h3>
+          <span class="stats"><span class="pill up">↑ 3,275</span> 56,312 ★ · Apache-2.0</span>
+        </div>
+        <a class="link" href="https://github.com/HKUDS/CLI-Anything">github.com/HKUDS/CLI-Anything</a>
+      </div>
+
+      <p>主张「今天的软件服务于人类，明天的用户是 agent」。做法是<strong>用 CLI 把真实专业软件原样暴露给 agent</strong>，拒绝玩具级重实现，直接调用真后端（Blender 渲染、LibreOffice 出 PDF、FFmpeg 处理音视频）。</p>
+
+      <ul class="detail">
+        <li><b>Generator</b>：<code>/cli-anything &lt;软件路径&gt;</code> 触发 7 阶段流水线——扫描源码把 GUI 操作映射为 API → 设计命令分组与状态模型 → 生成 Click CLI（含 REPL、<code>--json</code>、撤销/重做）→ 生成测试计划 → 写测试 → 写文档 → 打包上 PATH；</li>
+        <li><b>CLI-Hub</b>：包管理器，<code>list / search / info / install / update / launch</code>，支持 pip/npm/brew 多源。</li>
+      </ul>
+
+      <figure>
+        <img src="assets/ill-cli.png" alt="GUI 窗口逐步碎裂为命令行输出">
+        <figcaption><b>软件 Agent 化</b>图形界面被翻译为可脚本化、可被自发现的命令行接口。</figcaption>
+      </figure>
+
+      <p>规模：<strong>2,461+ 测试全部通过</strong>（1,732 单元 + 579 E2E + 19 Node），覆盖 40+ 类软件——GIMP、Blender、Inkscape、LibreOffice、OBS、Kdenlive、Shotcut、Draw.io、Godot、QGIS、<strong>FreeCAD</strong>、ComfyUI、Ollama、Zotero、Joplin、Calibre、Zoom。</p>
+
+      <p>其 <code>HARNESS.md</code> 记录的工程教训含金量很高：<strong>渲染鸿沟</strong>（GUI 在渲染时才应用效果，朴素导出会丢失）、跨格式滤镜翻译、29.97fps 这类非整数帧率必须用 <code>round()</code> 而非 <code>int()</code>（容差 ±1 帧）、以及<strong>不信任退出码 0</strong>——要验 magic bytes、OOXML 结构、像素、音频 RMS、时长。</p>
+
+      <div class="why">
+        <div class="label">为什么值得关注</div>
+        <p>截图点击式 RPA 的死穴是脆弱，API 覆盖又永远不全，CLI 恰好是两者的中间态，而且天然可被 agent 自发现（<code>--help</code>、<code>which</code>）。对制造业与工程软件尤其相关——CAD/DAW/EDA 明确写在其路线图里，FreeCAD 已经在列。这是「让 agent 真正操作专业软件」目前最务实的一条路径。</p>
+      </div>
+    </div>
+  </article>
+
+  <!-- 7 -->
+  <article class="item">
+    <div class="item-no serif">07</div>
+    <div>
+      <div class="item-head">
+        <div class="title-line">
+          <h3><span class="org">akitaonrails /</span> ai-memory</h3>
+          <span class="stats"><span class="pill up">↑ 3,322</span> 12,832 ★ · Rust · MIT</span>
+        </div>
+        <a class="link" href="https://github.com/akitaonrails/ai-memory">github.com/akitaonrails/ai-memory</a>
+      </div>
+
+      <p>跨厂商的 agent 长期记忆与交接。典型场景：Claude Code 中途退出，换 Codex 接着干，新 agent 能接上「做到哪、什么失败了、什么还悬着」。同时解决跨机器（自建服务器）与跨团队（多用户认证、归属、审计日志，且为免费功能）。</p>
+
+      <p>四环节闭环：<code>capture</code>（钩子静默记录）→ <code>consolidate</code>（会话结束整合成 Wiki 的 markdown 页）→ <code>recall</code>（FTS5 + 实体匹配 + 图邻居 RRF 融合排序，可选向量 RRF）→ <code>handoff</code>（<strong>类型化协议，每份交接有唯一所有者，只能被认领一次</strong>）。</p>
+
+      <ul class="detail">
+        <li><b>真相源是 git 版本化的普通 .md Wiki</b>，可 grep、可 Obsidian 打开、可手改、可 rsync；SQLite 只是可随时重建的派生索引，<strong>没有需要维护的向量库</strong>。单一自包含 Rust 二进制（需 1.95+），单写入器串行化，实测写入上限约 700/s。</li>
+        <li><b>零 LLM 默认路径</b>：捕获、搜索、交接都不需要 API Key。记忆按分层曲线衰减，「被使用」会减缓衰减；冷门笔记压缩为持久事实而非丢弃；<strong>从不硬删除</strong>，原文留在 git 里可 <code>restore-page</code>。改写类特性（压缩、去重、分层曲线）默认关闭。</li>
+      </ul>
+
+      <p>支持 20+ 代理（Claude Code、Codex、Cursor、Gemini CLI、Copilot CLI、Qwen Code、Kimi Code 等，均经 CI 验证），Windows 原生为实验性，其余走 WSL2。</p>
+
+      <div class="why">
+        <div class="label">为什么值得关注</div>
+        <p>上期推的 claude-mem 是「单厂商、单机」的记忆方案，ai-memory 把问题重述为<strong>跨厂商的交接协议</strong>，并用 git 做存储层——这两个选择直接把它从个人玩具变成可团队部署的基础设施。<code>claim-once</code> 交接是很少见的正确抽象：它防止两个 agent 抢同一份上下文。</p>
+      </div>
+    </div>
+  </article>
+
+  <!-- 8 -->
+  <article class="item">
+    <div class="item-no serif">08</div>
+    <div>
+      <div class="item-head">
+        <div class="title-line">
+          <h3><span class="org">K-Dense-AI /</span> scientific-agent-skills</h3>
+          <span class="stats"><span class="pill up">↑ 3,967</span> 53,958 ★ · MIT</span>
+        </div>
+        <a class="link" href="https://github.com/K-Dense-AI/scientific-agent-skills">github.com/K-Dense-AI/scientific-agent-skills</a>
+      </div>
+
+      <p>科研领域技能库（前身 Claude Scientific Skills），<strong>177 个技能 + 100+ 科学数据库</strong>，约 25 个大类:生信与基因组学（Scanpy、PyDESeq2、MAGeCK、QIIME 2、AlphaGenome）、化学信息与药物发现（RDKit、DiffDock、DeepChem）、蛋白与质谱、临床研究、医学影像（PathML、CellProfiler）、神经电生理（BIDS、NWB、NeuroKit2）、材料与物理（pymatgen、Astropy、Qiskit、QuTiP）、工程仿真（build123d、Cantera、PyBaMM、SimPy、OpenPIV）、实验室自动化（Opentrons、PyLabRobot）、科学传播（23 个）、法规标准（ISO 13485/14971/17025/15189）。</p>
+
+      <p>核心判断写在文档里：<strong>模型已不是瓶颈，瓶颈在工作流——数据获取、代码执行、验证与可追溯的输出</strong>。技能只是「预先优化好的路径」，并非能力上限。</p>
+
+      <p>工程约束值得抄：带 <code>scripts/</code> 的技能必须有配套 <code>tests/</code> 套件与依赖清单；v2.72.0 起不再捆绑 docx/pdf/pptx/xlsx 四个文档技能；明确警示<strong>安装技能 ≠ 安装依赖</strong>、不要一次性全装，并提供 <code>skill-scanner</code> 做行为扫描、每周增量安全扫描结果发布在 <code>docs/security-report.md</code>。</p>
+
+      <div class="why">
+        <div class="label">为什么值得关注</div>
+        <p>这是垂直领域技能库第一次做到这个量级与这个规范度（配有论文 arXiv:2609.00065）。它示范了一个可复制的模式：<strong>把某专业领域的工具链、验证标准、合规要求一起封装</strong>，而不是只写几段 prompt。医疗与临床相关技能明确标注「仅草稿」，这种边界意识在科研场景里是必需项。</p>
+      </div>
+    </div>
+  </article>
+
+  <!-- 9 -->
+  <article class="item">
+    <div class="item-no serif">09</div>
+    <div>
+      <div class="item-head">
+        <div class="title-line">
+          <h3><span class="org">NationalSecurityAgency /</span> ghidra</h3>
+          <span class="stats"><span class="pill up">↑ 4,892</span> 93,258 ★ · Java</span>
+        </div>
+        <a class="link" href="https://github.com/NationalSecurityAgency/ghidra">github.com/NationalSecurityAgency/ghidra</a>
+      </div>
+
+      <p>NSA 开源的软件逆向工程（SRE）框架。<strong>12.2 版于 10 月 22 日发布</strong>（发布包 <code>ghidra_12.2_PUBLIC_20261016.zip</code>，543 MB，SHA-256 已公布）。</p>
+
+      <div class="why">
+        <div class="label">为什么值得关注</div>
+        <p>Ghidra 平时极少进入周榜，本周 +4,892 与上周榜首 rea（用 agent 做逆向工程）形成明显联动——<strong>AI 工具链的热度正在外溢，把传统底层工具重新拉回视野</strong>。这提供了一个可观测样本：agent 化改造不只发生在 AI 项目上，它会带动其依赖的底层工具链一起升温。做安全、固件、二进制兼容性工作的可以留意 12.2 的具体更新项。</p>
+      </div>
+    </div>
+  </article>
+
+  <!-- 10 -->
+  <article class="item">
+    <div class="item-no serif">10</div>
+    <div>
+      <div class="item-head">
+        <div class="title-line">
+          <h3><span class="org">lightseekorg /</span> tokenspeed</h3>
+          <span class="stats"><span class="pill up">↑ 386</span> 2,765 ★ · Python</span>
+        </div>
+        <a class="link" href="https://github.com/lightseekorg/tokenspeed">github.com/lightseekorg/tokenspeed</a>
+      </div>
+
+      <p>面向 agentic 负载的推理引擎，目标是「TensorRT-LLM 级性能 + vLLM 级易用性」，由非营利的 LightSeek Foundation 支持（NVIDIA、AMD 提供硬件与工程资源），2026-08 进入 PyTorch 生态。</p>
+
+      <p>架构差异点是本周技术含量最高的部分：它是<strong>第一个把控制面与执行面分离的推理引擎</strong>。</p>
+
+      <figure>
+        <img src="assets/ill-engine.png" alt="刚性晶格与流体形状两层的分层结构">
+        <figcaption><b>控制面 / 执行面</b>上层以 C++ 有限状态机约束资源，下层以 Python 承载快速迭代。</figcaption>
+      </figure>
+
+      <ul class="detail">
+        <li><b>控制面</b>：C++ 实现为有限状态机，把请求生命周期与 KV cache 状态用类型系统在<b>编译期</b>强制约束，而非运行期检查；</li>
+        <li><b>执行面</b>：Python，换取迭代速度、降低研究者的认知负担；</li>
+        <li><b>Kernel</b>：作为一等子系统，通过可移植公共 API、集中注册表与插件机制与核心引擎解耦，便于接异构加速器。</li>
+      </ul>
+
+      <p>近期记录：10 月完成 EAGLE-4 的训练与 serving；Reflection Beam 的 501B MoE 在 GB200 上以 NVFP4 day-0 上线；发布面向 Vera Rubin 的 MLA 2；Qwen3.8-Flash-Next 在 GB300 上做到单用户 685 tokens/s；Kimi K3 在 AMD MI355X 上的优化。</p>
+
+      <div class="why">
+        <div class="label">为什么值得关注</div>
+        <p>星数只有 +386，但这是本期<strong>含金量最高</strong>的一条。控制面/执行面分离 + 编译期资源安全，很可能成为下一代推理引擎的默认结构。更关键的是它的中立定位——由基金会而非商业公司支持，硬件厂商都愿意投人，这种「瑞士」角色在推理栈里非常稀缺。</p>
+      </div>
+    </div>
+  </article>
+
+  <!-- ============ TRENDS ============ -->
+  <div class="section-head">
+    <span class="no">PART 02</span>
+    <h2 class="serif">趋势洞察</h2>
+    <span class="en">Reading the Week</span>
+  </div>
+
+  <section>
+    <div class="trend">
+      <div class="t-no">01</div>
+      <div>
+        <h4>插件与技能进入「厂商定义秩序」阶段</h4>
+        <p>Anthropic 给目录与命名规则，Cursor 给规范，Google 给 CLI 与评测驱动的选题标准。社区自发的 <code>npx skills add</code> 仍会存在，但<strong>分发权正在向平台方集中</strong>。对企业的含义：现在选技能库，除了看内容，还得看它的命名空间与迁移策略会不会把你锁死。</p>
+      </div>
+    </div>
+
+    <div class="trend">
+      <div class="t-no">02</div>
+      <div>
+        <h4>编排层成为独立赛道</h4>
+        <p>orca 的并行 worktree、opencode 的 plan/build 权限分层，解决的都是同一个问题——单个 agent 的输出不可预测，那就用<strong>并行 + 对比 + 权限约束</strong>把不确定性工程化。这是 agent 从 demo 走向生产环境的必经环节。</p>
+      </div>
+    </div>
+
+    <div class="trend">
+      <div class="t-no">03</div>
+      <div>
+        <h4>记忆方案从「功能」升级为「协议」</h4>
+        <p>claude-mem（上期）解决单机单厂商的记忆，ai-memory 用 claim-once 交接 + git 存储解决跨厂商协作。判断标准也随之变化：不看召回率多高，而看<strong>换 agent、换机器、换人之后上下文还在不在</strong>。</p>
+      </div>
+    </div>
+
+    <div class="trend">
+      <div class="t-no">04</div>
+      <div>
+        <h4>「Agent 原生」开始啃专业软件</h4>
+        <p>CLI-Anything 用 2,461 个测试证明这条路可走，且已覆盖 FreeCAD、QGIS 这类工程软件。制造业、EDA、DAW 是下一批入口——对工程背景的人来说，这里的机会窗口比在通用 agent 上做应用更实际。</p>
+      </div>
+    </div>
+
+    <div class="trend">
+      <div class="t-no">05</div>
+      <div>
+        <h4>星标与价值不完全正相关</h4>
+        <p>本期涨幅榜首是 VoiceStudio（+13,581），但技术与长期影响最大的是 tokenspeed（+386）。周榜适合发现<strong>需求热度</strong>，不适合判断<strong>技术重要性</strong>；两者需要分开看。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TODO ============ -->
+  <div class="section-head">
+    <span class="no">PART 03</span>
+    <h2 class="serif">可动手清单</h2>
+    <span class="en">Actionable</span>
+  </div>
+
+  <div class="todo-grid">
+    <div class="todo-card">
+      <h5>想立刻省 token</h5>
+      <p>先读 ai-memory 的 <code>recall</code> 打分设计（FTS5 + 实体 + 图邻居 RRF）。这套混合排序不依赖向量库也能用，是低成本起点。</p>
+    </div>
+    <div class="todo-card">
+      <h5>想让 agent 操作专业软件</h5>
+      <p>从 CLI-Anything 的 <code>HARNESS.md</code> 读起，特别是「输出验证」与「渲染鸿沟」两节，再决定要不要为你的软件生成 CLI。</p>
+    </div>
+    <div class="todo-card">
+      <h5>想给团队定规矩</h5>
+      <p>抄 opencode 的 plan/build 权限分层，以及 claude-plugins-official 的「命名不可变 + renames 迁移」策略。</p>
+    </div>
+  </div>
+
+  <footer>
+    <div class="f-l">
+      <b>数据来源</b>　GitHub Trending（Weekly），抓取于 2026-10-23 14:00（UTC+8）<br>
+      <b>去重说明</b>　上期已推送的 rea、mattpocock/skills、diagram-design、hyperframes、context-mode、freellmapi、claude-mem、text-to-cad 本期不重复；rea 本周仍以 +106,341 星居全站第一，故仅记录不展开。<br>
+      <b>口径提示</b>　星标与周增为抓取瞬时值，GitHub 周榜统计含增量与历史波动，仅供趋势参考；项目描述均据仓库 README 与 Releases 核实。
+    </div>
+    <div class="f-r">GitHub Weekly<br>No.43 / 2026</div>
+  </footer>
+
+</main>
+
+</body>
+</html>

@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GitHub 开源周报 · 2026 第 46 周 · 先算账，再动手</title>
+<style>
+  :root{
+    --paper:#F2EEE6;
+    --card:#FBF9F5;
+    --ink:#16191D;
+    --ink-2:#3C454D;
+    --muted:#6B757E;
+    --rule:#DCD4C6;
+    --rule-soft:#E8E2D7;
+    --accent:#B8411E;
+    --accent-soft:#F0E2DA;
+    --navy:#1C3A4E;
+    --teal:#225C58;
+    --serif:"Songti SC","Noto Serif SC",Georgia,"Times New Roman",serif;
+    --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    --mono:"SF Mono",Consolas,"Courier New",monospace;
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font-family:var(--sans);font-size:16px;line-height:1.85;letter-spacing:.01em;
+  }
+  .shell{max-width:940px;margin:0 auto;padding:0 28px 80px;}
+
+  .masthead{
+    display:flex;align-items:baseline;justify-content:space-between;
+    padding:34px 0 14px;border-bottom:2px solid var(--ink);flex-wrap:wrap;gap:8px;
+  }
+  .masthead .brand{font-family:var(--serif);font-size:15px;letter-spacing:.34em;font-weight:600;}
+  .masthead .meta{font-family:var(--mono);font-size:11.5px;color:var(--muted);letter-spacing:.14em;}
+
+  .cover{padding:44px 0 0;}
+  .kicker{
+    font-family:var(--mono);font-size:11.5px;letter-spacing:.3em;color:var(--accent);
+    text-transform:uppercase;margin-bottom:22px;
+  }
+  h1.title{
+    font-family:var(--serif);font-size:50px;line-height:1.22;margin:0 0 8px;
+    font-weight:600;letter-spacing:-.01em;
+  }
+  h1.title em{font-style:normal;color:var(--accent);}
+  .subtitle{
+    font-family:var(--serif);font-size:19px;color:var(--ink-2);margin:0 0 30px;
+    font-weight:400;line-height:1.65;
+  }
+  .cover-figure{margin:0 0 10px;}
+  .cover-figure img{width:100%;display:block;border:1px solid var(--rule);}
+  .cover-caption{font-family:var(--mono);font-size:11px;color:var(--muted);padding-top:9px;letter-spacing:.08em;line-height:1.7;}
+
+  .lead{
+    margin:40px 0 0;padding:30px 34px;background:var(--card);
+    border:1px solid var(--rule);border-left:3px solid var(--accent);
+  }
+  .lead h2{
+    font-family:var(--mono);font-size:11.5px;letter-spacing:.26em;color:var(--accent);
+    margin:0 0 14px;font-weight:600;text-transform:uppercase;
+  }
+  .lead p{margin:0 0 14px;font-size:17px;line-height:1.85;}
+  .lead p:last-child{margin-bottom:0;}
+
+  .chapter{margin-top:64px;}
+  .chapter-head{display:flex;align-items:flex-start;gap:18px;padding-bottom:14px;border-bottom:1px solid var(--ink);}
+  .chapter-no{font-family:var(--serif);font-size:13px;letter-spacing:.2em;color:var(--accent);padding-top:8px;white-space:nowrap;}
+  .chapter-title{font-family:var(--serif);font-size:27px;margin:0;font-weight:600;line-height:1.4;}
+  .chapter-desc{margin:14px 0 0;color:var(--ink-2);font-size:15.5px;}
+
+  article{margin-top:46px;}
+  .item-no{
+    font-family:var(--mono);font-size:11.5px;letter-spacing:.2em;color:var(--accent);
+    margin-bottom:10px;display:block;
+  }
+  h3.item-title{
+    font-family:var(--serif);font-size:23px;line-height:1.5;margin:0 0 6px;font-weight:600;
+  }
+  .item-tag{
+    font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.1em;
+    padding-bottom:16px;border-bottom:1px solid var(--rule-soft);margin-bottom:20px;
+  }
+  article p{margin:0 0 16px;}
+  article p.lede{font-size:17px;color:var(--ink);}
+
+  .why{
+    margin:24px 0 0;padding:20px 24px;background:var(--accent-soft);
+    border-left:3px solid var(--accent);
+  }
+  .why .lbl{
+    font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;color:var(--accent);
+    display:block;margin-bottom:8px;
+  }
+  .why p{margin:0;font-size:15.5px;line-height:1.8;color:#5A3020;}
+
+  figure{margin:34px 0 0;}
+  figure img{width:100%;display:block;border:1px solid var(--rule);}
+  figcaption{font-family:var(--mono);font-size:11px;color:var(--muted);padding-top:9px;letter-spacing:.08em;line-height:1.7;}
+
+  table{width:100%;border-collapse:collapse;margin:6px 0 20px;font-size:14.5px;}
+  th{text-align:left;font-weight:600;padding:9px 12px 9px 0;border-bottom:1.5px solid var(--ink);font-size:13px;letter-spacing:.04em;}
+  td{padding:9px 12px 9px 0;border-bottom:1px solid var(--rule-soft);vertical-align:top;color:var(--ink-2);}
+  td:first-child{font-family:var(--mono);font-size:12.5px;color:var(--navy);white-space:nowrap;}
+
+  code{
+    font-family:var(--mono);font-size:13.5px;background:#EAE3D7;
+    padding:1px 5px;border-radius:2px;color:var(--ink);
+  }
+  pre{
+    font-family:var(--mono);font-size:12.5px;line-height:1.75;background:var(--card);
+    border:1px solid var(--rule);border-left:3px solid var(--navy);
+    padding:16px 18px;overflow-x:auto;margin:0 0 20px;color:var(--ink-2);
+  }
+  pre code{background:none;padding:0;font-size:12.5px;}
+
+  blockquote{
+    margin:22px 0;padding:16px 22px;border-left:2px solid var(--rule);
+    color:var(--ink-2);font-size:15.5px;
+  }
+
+  .brief{
+    margin-top:22px;padding:24px 26px;background:var(--card);border:1px solid var(--rule);
+  }
+  .brief h4{
+    font-family:var(--mono);font-size:10.5px;letter-spacing:.22em;color:var(--muted);
+    margin:0 0 14px;font-weight:600;
+  }
+  .brief ul{margin:0;padding-left:18px;}
+  .brief li{margin-bottom:10px;font-size:15px;color:var(--ink-2);line-height:1.7;}
+  .brief li:last-child{margin-bottom:0;}
+  .brief li b{color:var(--ink);font-weight:600;}
+
+  .closing{margin-top:70px;padding-top:26px;border-top:2px solid var(--ink);}
+  .closing h2{font-family:var(--serif);font-size:24px;margin:0 0 16px;font-weight:600;}
+  .closing p{font-size:16.5px;color:var(--ink-2);}
+  .closing p strong{color:var(--ink);}
+
+  .colophon{
+    margin-top:56px;padding-top:18px;border-top:1px solid var(--rule);
+    font-family:var(--mono);font-size:11px;color:var(--muted);line-height:1.9;letter-spacing:.04em;
+  }
+  @media (max-width:680px){
+    h1.title{font-size:34px;}
+    .chapter-title{font-size:22px;}
+    h3.item-title{font-size:19px;}
+    body{font-size:15px;}
+    .shell{padding:0 18px 60px;}
+    table{font-size:13px;}
+    td:first-child{white-space:normal;}
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <div class="masthead">
+    <div class="brand">GITHUB 开源周报</div>
+    <div class="meta">VOL.04　/　2026.11.07 — 11.13　/　第 46 周</div>
+  </div>
+
+  <div class="cover">
+    <div class="kicker">Weekly Digest　·　10 条值得关注的开源动态</div>
+    <h1 class="title">先<em>算账</em>，再动手</h1>
+    <p class="subtitle">这一周没有更大的模型，也没有更多的能力。扎堆出现的是另一类工作：把成本算清、把噪声删掉、把权限收窄。</p>
+    <div class="cover-figure">
+      <img src="assets/cover.png" alt="封面：先算账，再动手">
+      <div class="cover-caption">本期封面　｜　三条被重新计量的账：密钥检测成本、星标历史请求量、告警接受率</div>
+    </div>
+  </div>
+
+  <div class="lead">
+    <h2>编者按</h2>
+    <p>GitHub 用一个小模型替掉 LLM 管线做密钥检测，省下 98% 的钱；星标历史接口把 2,511 次请求压到 24 次，顺手救了自己的数据库；shadcn 让强模型只写计划、弱模型去执行；CopilotKit 把 agent 的每个动作改成"事前批准、事后留档"；Dependabot 干脆开始给不活跃的仓库停止报警。</p>
+    <p>十条动态，指向同一种克制：能力扩张的阶段暂时让位于计量与约束。这未必是坏消息——<strong>能被计量的能力，才谈得上被规模化使用。</strong></p>
+  </div>
+
+  <!-- ================= 第一章 ================= -->
+  <div class="chapter">
+    <div class="chapter-head">
+      <div class="chapter-no">一</div>
+      <h2 class="chapter-title">底座：三处"少而准"</h2>
+    </div>
+    <p class="chapter-desc">一个 2005 年就开始写的程序，一处每天被数十万人调用的接口，一条会把密钥写进构建日志的流水线——本周最重的三条改动，全部发生在这些不起眼的地方。</p>
+
+    <article>
+      <span class="item-no">01 / SECURITY</span>
+      <h3 class="item-title">Git 一次性修掉六个漏洞，其中一个能让 <code>git clone --recursive</code> 直接执行任意代码</h3>
+      <div class="item-tag">Git 2.56.1　·　回补 2.55.1 / 2.54.1 / 2.53.1 / 2.52.1 / 2.51.3 / 2.50.2　·　2026-11-13</div>
+
+      <p class="lede">Git 项目发布 <strong>2.56.1</strong>，回补至六个维护分支。六个 CVE 覆盖递归克隆、引用处理、合并、二进制补丁与导入——每一条都能在"正常操作"的路径上被触发。</p>
+
+      <table>
+        <tr><th>编号</th><th>位置</th><th>机制</th></tr>
+        <tr><td>CVE-2026-111760</td><td>递归克隆</td><td>索引路径整数截断：超长路径先以某个名字通过校验、再以较短名字写入；攻击者借此把子模块的元数据文件换成指向恶意配置目录的符号链接，后续使用该目录即执行攻击者代码</td></tr>
+        <tr><td>CVE-2026-113408</td><td>协议 v2 引用</td><td>克隆空仓库时服务端可广告指向 unborn branch 的 <code>symref</code>，Git 未校验目标；带路径穿越的名字会让后续分支更新写到引用目录之外</td></tr>
+        <tr><td>CVE-2026-114467</td><td>签名剥离</td><td>剥离 GPG 签名时假设最多两个签名，超过即写越固定栈数组；合并带两个以上签名的 tag 可触发内存破坏与拒绝服务</td></tr>
+        <tr><td>CVE-2026-114469</td><td>二进制补丁</td><td>只检查补丁声明大小（约 1 GiB 上限），未检查解压后大小，构造补丁可绕过检查并越界读</td></tr>
+        <tr><td>CVE-2026-105437</td><td>大型合并</td><td>合并结果的内存需求计算溢出，分配过小缓冲区后越界写，破坏堆内存；影响托管服务与本地合并</td></tr>
+        <tr><td>CVE-2026-114466</td><td>fast-import</td><td>三个特性缺少与其他命令同级的限制，可读任意文件（经错误信息泄露内容）、创建或追加文件；现在须调用方显式开启</td></tr>
+      </table>
+
+      <p>github.com、GitHub Enterprise Cloud、GHEC with data residency 已完成部署；Enterprise Server 的修复版本为 <strong>3.19.15 / 3.20.11 / 3.21.9 / 3.22.4</strong>；GitHub Desktop 与 Copilot app 将随包更新，Codespaces 与 Actions 亦会拿到补丁。</p>
+
+      <figure>
+        <img src="assets/fig_git.png" alt="六个 CVE 的分布与升级路径">
+        <figcaption>图 1　六个 CVE 的攻击面分布。红条为可在"正常操作"下触发的代码执行路径。</figcaption>
+      </figure>
+
+      <div class="why">
+        <span class="lbl">WHY IT MATTERS</span>
+        <p><code>--recursive</code> 克隆一个不可信仓库，在 agent 流水线里已经从"人手滑"变成"常规动作"——拿到一个 URL 就去克隆并初始化子模块，是绝大多数 agent 脚手架的第一步。这条把风险位置从"用户的判断力"挪到了"工具的默认值"上。若不能立即升级，官方缓解是：只从可信服务器克隆、不递归克隆不可信仓库、不合并不可信内容或 tag、不处理不可信来源的二进制补丁与 fast-import 流。</p>
+      </div>
+    </article>
+
+    <article>
+      <span class="item-no">02 / SUPPLY CHAIN</span>
+      <h3 class="item-title">密钥检测换掉 LLM：成本降 98%、速度快 86%，误报还少了</h3>
+      <div class="item-tag">ModernBERT + 正则两级管线　·　ONNX int8 量化　·　Changelog 2026-11-09 覆盖 Actions 日志</div>
+
+      <p class="lede">新管线两级：<strong>正则</strong>以高召回为唯一目标圈出候选；<strong>微调 ModernBERT</strong> 读取候选值连同文件路径、变量名、邻近代码与文本，判断它"是不是真密钥"。模型导出为 ONNX 并做 8-bit 量化。</p>
+
+      <p>给出的数字是：post-push 检测执行时间 <strong>−86%</strong>；相比原 LLM 管线成本 <strong>−98% 以上</strong>；同一批公开流量上 precision <strong>+13%</strong>、recall <strong>+19%</strong>；客户 A/B 实验中按仓库 owner 加权的告警接受率 <strong>+11.5%</strong>（按 owner 加权，是为了压掉那些一次性批量结清告警的大客户带来的扭曲）。</p>
+
+      <figure>
+        <img src="assets/fig_secret.png" alt="正则 + ModernBERT 两级检测管线">
+        <figcaption>图 2　两级管线与难负例（hard negatives）的判别边界。</figcaption>
+      </figure>
+
+      <p>真正的难点不在"认出密钥"，而在<strong>难负样本</strong>：文档里的占位符、测试夹具、公钥、校验和、构建 ID——它们与真凭证在语法上几乎同形。纯规则要抑制就得不断加例外，而每条例外都可能藏住一个真密钥。分类器的价值在于读上下文：<code>example</code>、<code>dummy</code>、<code>fake</code>、<code>replace-me</code> 附近的候选风险低；部署文件里赋给环境变量的高风险。</p>
+
+      <p>训练数据三源合并——产品反馈、高召回正则候选（含人工标注与弱标签）、以及针对稀疏难例构造的合成样本，合成样本须过确定性校验与模型质量评审；切分前按仓库、候选值、示例分组，防止近重复跨训练与评估。</p>
+
+      <blockquote>作者在文中写了一句关键的话：<strong>模型不替代确定性扫描</strong>。正则继续负责"找候选"，模型只负责"判别真假"。</blockquote>
+
+      <p>配套动作是 11 月 9 日的 changelog：<strong>secret scanning 开始覆盖 GitHub Actions workflow 日志</strong>。此前日志是一条明确的盲区——凭据被 <code>echo</code> 到构建输出里，仓库内容是干净的，日志不是。</p>
+
+      <div class="why">
+        <span class="lbl">WHY IT MATTERS</span>
+        <p>这是本周最可直接复用的工程结论——<strong>任务足够窄、决策边界可测、服务成本敏感</strong>时，一个量化后的小 encoder 会比通用 LLM 更好用、更便宜，也更容易评估。反过来说，凡是拿大模型做"分类"而不是"生成"的场景，都值得重新算一次账。</p>
+      </div>
+    </article>
+
+    <article>
+      <span class="item-no">03 / PLATFORM</span>
+      <h3 class="item-title">星标历史接口：2,511 次请求压到 24 次，顺手把数据库救了</h3>
+      <div class="item-tag">新端点　·　单请求最多 30 周的每日计数　·　不含任何身份</div>
+
+      <p class="lede">旧路径的代价可以量化。<code>/stargazers</code> 按人分页、每页 100；一个约 251,000 星的仓库要拼出完整曲线，需要约 <strong>2,511 次请求</strong>，工具通常直接撞上速率限制，只能抽样。</p>
+
+      <p>更糟的是分页实现有个 bug：<strong>每次请求都要数一遍该仓库的全部星标来算总页数</strong>，尽管调用方只拿走一页。在限制访问前的一周里，近 <strong>37,000 次</strong>这样的 count 查询慢到被记录，平均近 <strong>3 秒</strong>，数据库保护机制杀掉了 1,000 多次，直接贡献了请求超时。</p>
+
+      <p>只去身份还不够。天真的聚合写法是"取全量 → 按天/周分桶 → 排序 → OFFSET/LIMIT"，分页发生在聚合之后，所以返回的桶再少，前面那次全表分组排序照样要跑。按这个写法，24 次请求会各自重新处理全部星标，合计约 <strong>600 万行</strong>。最终落地的设计是<strong>按日历周分页</strong>：先把星标过滤到目标周区间，再分组计数，把"缩减行数"挪到聚合之前。</p>
+
+      <figure>
+        <img src="assets/fig_star.png" alt="请求量对比与查询改写">
+        <figcaption>图 3　请求量从 2,511 降到 24；改写后 stargazer 请求 −60%、count 查询总耗时 −80%。</figcaption>
+      </figure>
+
+      <div class="why">
+        <span class="lbl">WHY IT MATTERS</span>
+        <p>这是"少返回数据 ≠ 少做工作"的教科书案例。隐私动因（身份列表可被批量采集，已实际被用于垃圾信息与钓鱼）只是起点；真正解决问题的是承认<strong>旧接口把身份做进了契约里</strong>——工具要的从来只是曲线，不是用户名。这次改动曾让 Star History 这类工具直接失效，最终由社区、维护者与产品工程共同设计出替代端点收场，这个处理方式本身也值得记一笔。</p>
+      </div>
+    </article>
+  </div>
+
+  <!-- ================= 第二章 ================= -->
+  <div class="chapter">
+    <div class="chapter-head">
+      <div class="chapter-no">二</div>
+      <h2 class="chapter-title">分工与词表：把贵的智能用在判断上</h2>
+    </div>
+    <p class="chapter-desc">三个项目分别回答三个问题：谁来做判断、谁来提供准确的词、以及谁来验收 agent 用得对不对。</p>
+
+    <article>
+      <span class="item-no">04 / WORKFLOW</span>
+      <h3 class="item-title">shadcn/improve：让强模型只写计划，让便宜模型去执行</h3>
+      <div class="item-tag">MIT　·　一个 agent skill　·　单日新增约 333 星（11-11 日榜）</div>
+
+      <p class="lede">它只做一件事：审计代码库，写出给<strong>其他 agent</strong> 执行的自包含实施计划。自己从不改代码——<strong>计划就是产品</strong>。</p>
+
+      <pre><code>你          →  /improve                 （贵模型，只做判断与规格）
+plans/      →  001-fix-n-plus-one.md    （自包含的规格，纯 markdown）
+另一个 agent →  实现、测试、交付          （便宜模型，只做执行）</code></pre>
+
+      <p>流程分五段。<strong>Recon</strong> 摸清技术栈、约定，以及仓库真实可跑的 build / test / lint 命令（之后会变成每个计划的验证门），同时读入已有的 ADR、PRD、<code>CONTEXT.md</code>、<code>DESIGN.md</code>、<code>PRODUCT.md</code>，避免把已经决策过的取舍重新报成问题。<strong>Audit</strong> 并行铺开子 agent 覆盖九类：正确性、安全、性能、测试覆盖、技术债、依赖与迁移、DX、文档、方向；每条发现必须带 <code>file:line</code>、影响、工作量、置信度。</p>
+
+      <p><strong>Vet</strong> 是最关键的一步——子 agent 天然会过度上报，所以 advisor 会<strong>自己重读每一处被引用的位置</strong>，丢掉误报、纠正错误归因，并把拒收理由记录下来，防止同一个误报下次再来。<strong>Prioritize</strong> 按 leverage（影响 ÷ 工作量）再乘置信度排序。<strong>Plan</strong> 一条发现一个文件，附索引、优先级与依赖图。</p>
+
+      <figure>
+        <img src="assets/fig_split.png" alt="强模型规划、弱模型执行的分工">
+        <figcaption>图 4　五段流程、四类规格约束，与三道收尾闸门。</figcaption>
+      </figure>
+
+      <p>计划的写法全部围绕"<strong>最弱的可能执行者</strong>"：上下文全部内联（精确路径、当前代码摘录、约定加一个范例文件、已验证的命令），每步以一条命令和预期输出收尾，done 标准机器可判，另附越界清单与 STOP 条件（"若 X 则停下并报告"），并盖上撰写时的 git commit 以便执行前做机械漂移检查。</p>
+
+      <p><code>execute</code> 会在隔离 worktree 里派一个更便宜的模型，然后像 tech lead 一样复跑每条 done 标准、检查是否越界、对着意图读 diff，裁决为通过 / 退回（最多两轮）/ 阻断并修计划。<code>reconcile</code> 负责清理 backlog：验证 DONE 是否仍成立、调查 BLOCKED 并绕开障碍重写、刷新漂移的计划、退役已被独立修复的发现。</p>
+
+      <p>对 shadcn/ui 的一次实跑，报出了 shadow-config 在 <code>search.ts</code> 与 <code>view.ts</code> 重复定义且副本已经漂移（<code>search.ts:31</code> 有 TODO）、以及 <code>migrate-icons.ts:168</code> 的 O(n²) 图标迁移；同时驳回了一条把 <code>https_proxy</code> 环境变量当成 SSRF 的误报，理由是"标准代理约定，每个 CLI 都这么干"，并把理由存档。</p>
+
+      <p>硬规则写得很清楚：不改源码（唯一写入是 <code>plans/</code>）、不跑会改动工作树的命令、不复现密钥值（只给位置与类型，永远建议轮换）、被要求直接实现时拒绝并指向计划。</p>
+
+      <div class="why">
+        <span class="lbl">WHY IT MATTERS</span>
+        <p>模型分工讲了一年多，多数实现停留在"贵的想、便宜的写"。这个项目的差异在于把"便宜模型不会判断自己是否成功"这件事工程化了——验证门、STOP 条件、commit 戳、最多两轮退回，全是为了让弱执行者在不具备判断力时仍然收敛。</p>
+      </div>
+    </article>
+
+    <article>
+      <span class="item-no">05 / CONTENT SUPPLY</span>
+      <h3 class="item-title">Chrome、Edge、Firefox、MDN 联合给编码 agent 补课</h3>
+      <div class="item-tag">Modern Web Guidance　·　250 个现代特性 + 203 个真实用例　·　单日新增约 799 星（11-12 日榜）</div>
+
+      <p class="lede">把 Web 平台知识、最佳实践与浏览器兼容性数据，以 skills 形式注入编码 agent 的上下文。病因写在了明面上：训练语料里遗留代码占多数，agent 于是默认套用老模式。</p>
+
+      <p>具体症状有三：对如今已有原生、高性能平台方案的任务，生成臃肿的 JavaScript；即使"听说过"某个 API，也缺乏足够密度的生产级模式，容易误用；以及缺少负责任的降级方案，动辄上重型 polyfill。内容规模是 <strong>250 个现代特性</strong>（CSS &amp; Layout 140、HTML &amp; DOM 36、JS &amp; APIs 74）与 <strong>203 个真实开发者用例</strong>。</p>
+
+      <figure>
+        <img src="assets/fig_supply.png" alt="词表供给：现代 Web 指南与 Meta 设计系统">
+        <figcaption>图 5　两家在解决同一个问题：模型默认用旧办法。左边靠评估剪枝，右边靠评测验收。</figcaption>
+      </figure>
+
+      <p>分发走 npm：交互式安装，另有三条命令可直接试用——<code>search</code>（按自然语言找指南）、<code>retrieve</code>（按 ID 取）、<code>legacy-scan</code>（扫代码库里的遗留模式）。</p>
+
+      <p>机制上最值得注意的不是内容量，是<strong>用评估做剪枝</strong>：nightly 评估流水线会自动剔除"模型已经知道"的最低公分母内容，以保持 token 效率；<code>web-features</code> 定期 bump 以同步兼容性数据。治理上设了 <code>GOVERNANCE.md</code>，六席 owner 委员会横跨 Chrome / Edge / Mozilla / MDN 与独立专家，Apache-2.0；pre-Origin-Trial 特性不在范围内，单引擎特性标记为 <code>volatile</code> 并需 opt-in。</p>
+
+      <div class="why">
+        <span class="lbl">WHY IT MATTERS</span>
+        <p>浏览器厂商第一次以"内容供给方"的身份正式进入 agent 上下文，而且是四家联署。它与下一条构成同一件事的两面——<strong>agent 的产出质量，越来越取决于它拿到的词表准不准</strong>，而不是模型有多大。</p>
+      </div>
+    </article>
+
+    <article>
+      <span class="item-no">06 / DESIGN SYSTEM</span>
+      <h3 class="item-title">Meta 把内部用了八年的设计系统开源，卖点是"人和 agent 用同一套 API"</h3>
+      <div class="item-tag">meta/astryx　·　MIT　·　React 19+ / StyleX　·　v0.7.16 Beta　·　本周新增约 7.1k 星</div>
+
+      <p class="lede">它在 Meta 内部生长了约八年，支撑 <strong>13,000+ 个应用</strong>，是该公司最大、使用最广的设计系统；开源版本提供 <strong>150+ 无障碍组件</strong>、七套可定制主题、暗色模式、模板与 CLI。</p>
+
+      <p>工程上有三个取舍值得抄：<strong>内部结构开放</strong>，组件可在任意层级组合，底层构建块直接导出，<code>swizzle</code> 能把组件源码整体弹出到项目里；<strong>无样式锁定</strong>，内部用 StyleX 编写但对使用者不可见，可用 <code>className</code> 搭配 Tailwind、CSS Modules 或原生 CSS 覆盖；<strong>主题即变量</strong>，主题本质是一组 CSS 自定义属性覆盖，设计师不必 fork 或包裹源码。</p>
+
+      <p>agent 面的做法比"支持 MCP"更实：CLI 全局安装后"每个编码 agent 都能认识 Astryx"；仓库内直接提供 Claude Code 与 Codex 的插件市场，安装共享 skill，并带漂移检测（<code>pnpm check:agent-plugin-skill</code>）。更少见的是它<strong>自带 agent 评测</strong>——<code>internal/vibe-tests/eval</code> 用 Playwright 给 AI agent 的浏览器操作打分，含 Astryx 与 shadcn/ui 两套对照起点、15 个 v1 任务与参考解。仓库 7,672 次提交中，多份提交信息明确标注 <code>AI generated</code> / <code>AI assistance</code>。</p>
+
+      <div class="why">
+        <span class="lbl">WHY IT MATTERS</span>
+        <p>设计系统第一次把"agent 能不能正确用我"当成一等验收标准，而不只是服务人。它自建评测、并拿竞品当对照组，说明这一层的竞争指标已经从"组件数量"变成"agent 的一次通过率"。</p>
+      </div>
+    </article>
+  </div>
+
+  <!-- ================= 第三章 ================= -->
+  <div class="chapter">
+    <div class="chapter-head">
+      <div class="chapter-no">三</div>
+      <h2 class="chapter-title">执行面：契约比能力更重要</h2>
+    </div>
+    <p class="chapter-desc">三个项目做的其实是同一件事——把"agent 做了什么、凭什么能做、做完算不算成功"这三问，写进结构里而不是文档里。</p>
+
+    <article>
+      <span class="item-no">07 / BROWSER</span>
+      <h3 class="item-title">agent-browser：浏览器层补上了，并用"薄桩"解掉技能与 CLI 的版本漂移</h3>
+      <div class="item-tag">vercel-labs　·　Rust 原生 CLI　·　Apache-2.0　·　本周新增 4,183 星</div>
+
+      <p class="lede">首次命令时拉起后台 daemon，经 Chrome DevTools Protocol 控浏览器；每个 <code>--session</code> 拥有独立 daemon 与浏览器；默认连续一小时无命令则关闭并保存状态。</p>
+
+      <p>核心循环四步：<code>open</code> → <code>snapshot -i</code>（返回压缩文本，每个元素带 <code>@e1</code> 式 ref）→ 对 ref 操作 → 再读页面校验结果。两条语义写得比同类项目严谨：<strong>ref 描述的是快照时刻的页面</strong>，导航或 DOM 变化后必须重新快照才能继续用；点击在目标隐藏、禁用、视口外、或被同意横幅之类元素遮挡时<strong>直接失败，而不是报成功</strong>。</p>
+
+      <figure>
+        <img src="assets/fig_exec.png" alt="执行面的三份契约">
+        <figcaption>图 6　ref 契约、批准契约、闭环契约——三者的共同点是把判断写成结构。</figcaption>
+      </figure>
+
+      <p>真正有趣的是技能分发。CLI 自带与版本匹配的技能（<code>agent-browser skills get core</code>），而安装到 agent 里的 skill 只是一个<strong>薄桩</strong>，内容是"去跑 <code>agent-browser skills get core</code> 并照做"。于是指令永远与已装 CLI 一致，版本漂移在结构上被消除——本周最干净的一个解法。</p>
+
+      <p>生态面已相当宽：默认 Chrome for Testing；<code>--cdp</code> / <code>--auto-connect</code> 接已开的 Chrome；可选 Lightpanda、Obscura 引擎；可在 iOS 模拟器驱 Mobile Safari；或接 Browserbase、Browserless、Browser Use、Kernel、AgentCore 等云浏览器。<code>agent-browser mcp</code> 可起 MCP server。命令覆盖截图 / PDF / 录屏 / 下载 / diff、cookies / storage / network、tab / frame / dialog、console / errors / trace / profiler / vitals / react / a11y，以及 <code>confirm</code> / <code>deny</code> 这类安全动作。</p>
+
+      <div class="why">
+        <span class="lbl">WHY IT MATTERS</span>
+        <p>上周的 <code>agent-desktop</code> 定的是"桌面 + 无障碍树 ref"，这周 agent-browser 把同一套 ref 契约下沉到浏览器。「桌面」与「浏览器」两块拼齐，Vercel 事实上拿到了 agent 之"手"的标准接口。而"技能薄桩指向 CLI 内置技能"值得所有做 skill 分发的团队直接抄走——它把版本一致性问题从流程约束变成了结构保证。</p>
+      </div>
+    </article>
+
+    <article>
+      <span class="item-no">08 / AGENT RUNTIME</span>
+      <h3 class="item-title">CopilotKit/OpenBot：每个 AI 同事一台自己的电脑，动作先批后记</h3>
+      <div class="item-tag">AG-UI 1.0　·　13 种以上 harness　·　1,113 次提交 / PR 过 1,500　·　单日新增约 291 星</div>
+
+      <p class="lede">定位写得很直白：<strong>开源的 AI 同事，每个人拿到自己的浏览器、文件与工具；每一个动作在发生之前就被决定，在发生之后被记录</strong>；可接入任意 AG-UI agent。</p>
+
+      <p>隔离是真的隔离：folder sandbox 跑在 Docker 引擎里，有 <code>/workspace</code> 卷、只读目录、离线环境，命令超时、内存上限、输出长度上限都有明确处理。</p>
+
+      <p>审批是真的审批：写、发、共享一律先批；"Always allow" 在敏感场景（如 Check-ins 的 Start）被直接禁用；只有一份经审核的读取清单可以免批，且仅限用户自己账号连接的应用——"服务器标注为读取"不算数，仍要批。每次运行都以 <code>standing-role:</code> 与 <code>granted-tools:</code> 两条系统消息开头，从浏览器写入的其他系统消息不得冒用系统提示的权限。</p>
+
+      <p>记录也不含糊：Activity 日志逐行带时间戳，显示"Saved a memory"这类步骤名而非工具原始名（54 个内置工具都有人话标签），并写明"如何被允许"。</p>
+
+      <p>协议是 AG-UI（<code>ag-ui-protocol</code> 1.0），适配层覆盖 <strong>13 种以上</strong>框架：Google ADK、AG2、Agno、Antigravity、Claude Agent SDK、CrewAI、LangGraph、Langroid、LlamaIndex、Mastra、Microsoft Agent Framework、Pydantic AI、AWS Strands 与内置 Bot。每个 harness 都有<strong>契约测试</strong>——用假 provider 记录每次请求体，验证完整线程是否送达模型；任何导致信息丢失的库升级都会让 CI 红。</p>
+
+      <p>工程成熟度少见：OpenAPI 3.1 配 Redocly lint 与 oasdiff 破坏性变更防护、<code>bun.lock</code> 在 CI 与 Dockerfile 中强制 frozen、Helm chart 支持自托管、镜像 cosign 签名、数据库迁移脚本已到 0072。</p>
+
+      <div class="why">
+        <span class="lbl">WHY IT MATTERS</span>
+        <p>「先决定、后记录」把 agent 的可信度从"事后解释"挪到了"事前结算"。而 13 个 harness 用契约测试守住同一条信息边界，是本月最完整的多框架适配样本——它回答了一个很实际的问题：换框架可以，但哪些信息不允许在翻译过程中丢掉。</p>
+      </div>
+    </article>
+
+    <article>
+      <span class="item-no">09 / SECURITY PRODUCT</span>
+      <h3 class="item-title">安全从 skill 长成产品：OpenAI codex-security</h3>
+      <div class="item-tag">npm @openai/codex-security　·　命令 cs　·　CLI / SDK / GitHub Action / Docker　·　单日新增 663 星（11-12）</div>
+
+      <p class="lede">它走的是一条闭环而不是一次性扫描：<strong>扫描 → 验证候选发现 → 生成补丁 → 校验已有修复是否真的有效</strong>。<code>--mode deep</code> 会重复执行标准扫描并对结果去重。</p>
+
+      <p>配套能力也很完整：<code>cs policy .</code> 可起草 <code>SECURITY.md</code> 策略、保存威胁模型供后续审查；发现可按源码与 Git 历史建议负责人；可接 Linear、Jira、GitHub；导出支持 SARIF / JSON / CSV。</p>
+
+      <p>对第三方结果的接入做得很克制：可导入 CrowdStrike FCS、Tenable 等扫描器的发现，但会比对<strong>文件 SHA-256</strong>，文件变更即中止导入并报出文件名；<code>--source-repository-url</code> 必须与本地 checkout 的 fetch remote 匹配；绝对路径或越出 checkout 的路径会被排除；重放时要求每条发现的位置精确匹配。</p>
+
+      <p>模型不必是 OpenAI：默认 OpenAI，但支持 Amazon Bedrock（用 AWS 凭据，无需 OpenAI 登录）、OpenRouter、Fireworks AI、Cheaper Inference。成本有明确闸门——GitHub Action 示例默认每次扫描 <strong>$5 上限</strong>（进行中的请求可能超支），CLI 也提供成本限制选项；部分网络安全请求与受保护的发现需要 Trusted Access for Cyber 权限。本地 <code>serve</code> 命令与浏览器仪表盘已移除。</p>
+
+      <div class="why">
+        <span class="lbl">WHY IT MATTERS</span>
+        <p>两周前 Cloudflare 交的是一套"审计 skill"——提示词资产；两周后 OpenAI 交的是带成本上限、SARIF 输出、SHA-256 校验与工单集成的产品链。同一个问题从"给模型一套方法论"变成"给流程一个可审计的部件"，这个迁移速度说明安全这一层正在被平台化收编。</p>
+      </div>
+    </article>
+  </div>
+
+  <!-- ================= 第四章 ================= -->
+  <div class="chapter">
+    <div class="chapter-head">
+      <div class="chapter-no">四</div>
+      <h2 class="chapter-title">平台侧：供给变快，噪声变少</h2>
+    </div>
+
+    <article>
+      <span class="item-no">10 / PLATFORM WEEK</span>
+      <h3 class="item-title">两个旗舰模型相隔一天上架，告警反而开始"会停"</h3>
+      <div class="item-tag">2026-11-09 至 11-12　·　Changelog 一周</div>
+
+      <p class="lede"><strong>11-09</strong> Claude Fable 5.2 进入 GitHub Copilot；<strong>11-10</strong> Gemini 4 Carbon 进入 Copilot。两家旗舰相隔一天，模型上架已接近周更节奏。</p>
+
+      <div class="brief">
+        <h4>同一周的其他信号</h4>
+        <ul>
+          <li><b>11-10　Dependabot 告警将在不活跃仓库上暂停。</b>这与上周"APM 只做 version updates、不做 security updates"的方向正好相反：那一次是补能力，这一次是做减法。</li>
+          <li><b>11-11　Issue types 与 fields 开放给个人账号</b>（此前仅组织可用）。</li>
+          <li><b>11-12　Actions for ARM32 Linux 与 Windows 退役</b>；secret scanning 开始识别 Cloudflare service tokens；public monitoring alerts 加上直链。</li>
+          <li><b>11-10　C++ language server 自动配置 MSBuild</b>；dashboard 信息更密；GitHub App 支持企业 Copilot 席位管理。</li>
+          <li><b>研发侧</b>　官方发布 <b>ReviewBench</b>，一个面向代码评审 agent 的公开基准（基于有代表性的 GitHub PR、多源 ground truth、校准评估与生产对齐指标）。</li>
+        </ul>
+      </div>
+
+      <p>另有一篇 "Build once, run on any agent" 的实践指南，其中一句判断很准：<strong>skills 可以把可重复的工程工作沉淀成团队能评审、能复用的文件，但 tools、项目上下文与权限仍然绑定在具体宿主上。</strong></p>
+
+      <div class="why">
+        <span class="lbl">WHY IT MATTERS</span>
+        <p>模型供给变成"周更上架"，平台却把精力放在降噪与治理上。两件事同时发生，说明 Copilot 的竞争点已经从"接哪个模型"转到"工作流怎么组织"。Dependabot 暂停非活跃仓库这一条尤其值得留意：它默认了"没人看的仓库不需要每天被告知"，这个判断在合规语境下未必成立，但对绝大多数团队是省心的。</p>
+      </div>
+    </article>
+  </div>
+
+  <div class="closing">
+    <h2>收束</h2>
+    <p>如果要用一句话概括本周：<strong>GitHub 生态正在为"用得起"和"说得清"补课。</strong></p>
+    <p>补课的三个方向都很具体——把窄任务的推理成本压到百分之一的量级（密钥检测）、把查询成本从"返回多少"改到"处理多少"（星标接口）、把执行者的判断力用验证门与 STOP 条件替代（improve / OpenBot / codex-security）。而 Git 的六个 CVE 提醒我们，这一切的地基仍然是那个 2005 年就开始写的程序，它现在要承受的是每小时成千上万次的自动克隆。</p>
+    <p>下周可继续观察：Git 2.56.1 的采用率、<code>modern-web-guidance</code> 的评估剪枝是否会成为 skills 的通用做法、以及 OpenBot 这套"先批后记"会不会被平台方吸收成默认策略。</p>
+  </div>
+
+  <div class="colophon">
+    数据源　github.blog（Changelog 与工程博客）· git-trending-rank 周榜与日榜 · 各项目仓库 README 与提交记录<br>
+    星标口径　以周榜"本周新增"为准，正文引用单日新增处已单独标注；星数随时间变动，仅供量级参考<br>
+    VOL.04　2026-11-13　·　本篇共 10 条，配图 1 张封面 + 6 张信息图
+  </div>
+
+</div>
+</body>
+</html>
